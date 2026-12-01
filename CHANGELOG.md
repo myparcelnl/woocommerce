@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.13.4](https://github.com/myparcelnl/woocommerce/compare/v6.13.3...v6.13.4) (2026-12-01)
+
+### :bug: Bug Fixes
+
+* **admin:** fix moving and collapsing the MyParcel order box ([#2052](https://github.com/myparcelnl/woocommerce/issues/2052)) ([d998e6b](https://github.com/myparcelnl/woocommerce/commit/d998e6b4742d1ec46aa5585c573559144ca2225d)), closes [#1001](https://github.com/myparcelnl/woocommerce/issues/1001) [#1001](https://github.com/myparcelnl/woocommerce/issues/1001) [#2029](https://github.com/myparcelnl/woocommerce/issues/2029) [#2031](https://github.com/myparcelnl/woocommerce/issues/2031)
+
 ## [6.13.3](https://github.com/myparcelnl/woocommerce/compare/v6.13.2...v6.13.3) (2026-11-24)
 
 ### :bug: Bug Fixes
