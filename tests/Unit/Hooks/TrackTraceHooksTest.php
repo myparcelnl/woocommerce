@@ -150,3 +150,8 @@ it('renders no pickup location in the email for an order with home delivery', fu
     'html'       => [false],
     'plain text' => [true],
 ]);
+
+it('translates the carrier with the lowercase key that the translation files use', function () {
+    expect(renderHook('renderTrackTraceInAccountOrderDetails', orderWithDeliveryType('pickup')))
+        ->toContain('<td>carrier_postnl</td>');
+});

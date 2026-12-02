@@ -118,7 +118,7 @@ final class TrackTraceHooks implements WordPressHooksInterface
         $date            = $deliveryOptions->getDateAsString();
 
         $rows = [
-            [Language::translate('carrier'), Language::translate("carrier_{$deliveryOptions->carrier->carrier}")],
+            [Language::translate('carrier'), Language::translate('carrier_' . strtolower($deliveryOptions->carrier->carrier))],
             [Language::translate('package_type'), Language::translate("package_type_$deliveryOptions->packageType")],
         ];
 
