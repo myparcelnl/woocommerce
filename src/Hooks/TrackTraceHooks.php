@@ -120,10 +120,6 @@ final class TrackTraceHooks implements WordPressHooksInterface
         $rows           = $this->createDeliveryOptionsRows($pdkOrder->deliveryOptions);
         $showTrackTrace = Settings::get(OrderSettings::TRACK_TRACE_IN_ACCOUNT, OrderSettings::ID);
 
-        if (! $rows && ! $showTrackTrace) {
-            return;
-        }
-
         ob_start();
 
         if ($rows) {
@@ -137,7 +133,11 @@ final class TrackTraceHooks implements WordPressHooksInterface
             $this->renderTrackTraceLink($order, 'trackTraceInOrderDetailsText');
         }
 
-        printf('<section class="%s-delivery-options">%s</section>', Pdk::getAppInfo()->name, ob_get_clean());
+        $content = ob_get_clean();
+
+        if ($content) {
+            printf('<section class="%s-delivery-options">%s</section>', Pdk::getAppInfo()->name, $content);
+        }
     }
 
     /**
