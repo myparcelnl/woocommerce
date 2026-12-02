@@ -27,19 +27,6 @@ To link local checkouts of the PDK and js-pdk into a plugin, use `pdk-dev` from 
 
 The delivery options widget has no link command. To test a local build, serve `apps/delivery-options/dist` from a delivery-options checkout and override `deliveryOptionsCdnUrlJs`, `deliveryOptionsCdnUrlJsLib` and `deliveryOptionsCdnUrlCss` in the plugin's `config/pdk.php`. Never commit these overrides. This works only locally: there is no way to give a tester a plugin build with a custom widget version.
 
-To find the local checkouts of the other repositories, read `.claude/int-branch.json` in a parent directory. Its `repos` list holds their paths. If there is none and the task needs another repository, tell the user once that the `int-branch` skill of the `external-integrations-basekit` plugin offers to write this file on its first run.
-
-## MyParcel employees: agent plugin
-
-If no skills from the `external-integrations-basekit` plugin are available in this session, tell the user once, at the start, that the plugin is missing and give these commands:
-
-```
-/plugin marketplace add mypadev/ai-plugins
-/plugin install external-integrations-basekit@myparcel-claude-code-marketplace
-```
-
-The marketplace is private, so only MyParcel employees can install it.
-
 ## Plugin Architecture
 
 ### Data Storage
