@@ -8,14 +8,17 @@ use Exception;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface;
 use MyParcelNL\Pdk\App\Order\Model\PdkOrder;
 use MyParcelNL\Pdk\Facade\Language;
+use MyParcelNL\Pdk\Facade\Logger;
 use MyParcelNL\Pdk\Facade\Pdk;
 use MyParcelNL\Pdk\Facade\Settings;
 use MyParcelNL\Pdk\Settings\Model\OrderSettings;
+use MyParcelNL\Pdk\Shipment\Model\DeliveryOptions;
 use MyParcelNL\Pdk\Shipment\Model\RetailLocation;
 use MyParcelNL\Pdk\Shipment\Model\Shipment;
 use MyParcelNL\WooCommerce\Facade\Filter;
 use MyParcelNL\WooCommerce\Facade\WordPress;
 use MyParcelNL\WooCommerce\Hooks\Contract\WordPressHooksInterface;
+use Throwable;
 use WC_Order;
 
 final class TrackTraceHooks implements WordPressHooksInterface
@@ -114,30 +117,23 @@ final class TrackTraceHooks implements WordPressHooksInterface
             return;
         }
 
-        $deliveryOptions = $pdkOrder->deliveryOptions;
-        $date            = $deliveryOptions->getDateAsString();
+        $rows           = $this->createDeliveryOptionsRows($pdkOrder->deliveryOptions);
+        $showTrackTrace = Settings::get(OrderSettings::TRACK_TRACE_IN_ACCOUNT, OrderSettings::ID);
 
-        $rows = [
-            [Language::translate('carrier'), Language::translate('carrier_' . strtolower($deliveryOptions->carrier->carrier))],
-            [Language::translate('package_type'), Language::translate("package_type_$deliveryOptions->packageType")],
-        ];
-
-        if ($date) {
-            $rows[] = [Language::translate('delivery_moment'), $date];
-        }
-
-        if ($deliveryOptions->isPickup()) {
-            $rows[] = $this->createPickupLocationRow($deliveryOptions->pickupLocation, '<br/>');
+        if (! $rows && ! $showTrackTrace) {
+            return;
         }
 
         ob_start();
 
-        printf('<h2>%s</h2>', Language::translate('delivery_options'));
+        if ($rows) {
+            printf('<h2>%s</h2>', Language::translate('delivery_options'));
 
-        WordPress::renderTable($rows);
+            WordPress::renderTable($rows);
+        }
 
-        // The setting covers the track and trace link only: the delivery options always show.
-        if (Settings::get(OrderSettings::TRACK_TRACE_IN_ACCOUNT, OrderSettings::ID)) {
+        // The setting covers the track and trace link only: the delivery options show without it.
+        if ($showTrackTrace) {
             $this->renderTrackTraceLink($order, 'trackTraceInOrderDetailsText');
         }
 
@@ -212,6 +208,44 @@ final class TrackTraceHooks implements WordPressHooksInterface
     private function createTrackTraceLink(Shipment $lastShipment): string
     {
         return sprintf('<a href="%s">%s</a>', $lastShipment->linkConsumerPortal, $lastShipment->barcode);
+    }
+
+    /**
+     * @param  \MyParcelNL\Pdk\Shipment\Model\DeliveryOptions $deliveryOptions
+     *
+     * @return string[][] The table rows, or none when the consumer chose no carrier or the carrier is not available.
+     */
+    private function createDeliveryOptionsRows(DeliveryOptions $deliveryOptions): array
+    {
+        // Read the stored value: the carrier accessor falls back to the default carrier of the shop.
+        if (! ($deliveryOptions->getAttributes()[DeliveryOptions::CARRIER] ?? null)) {
+            return [];
+        }
+
+        try {
+            $carrier = $deliveryOptions->carrier->carrier;
+        } catch (Throwable $exception) { // @phpstan-ignore catch.neverThrown (the carrier accessor throws for a carrier that is not available)
+            Logger::error('Could not show the delivery options of an order', ['error' => $exception->getMessage()]);
+
+            return [];
+        }
+
+        $rows = [
+            [Language::translate('carrier'), Language::translate('carrier_' . strtolower($carrier))],
+            [Language::translate('package_type'), Language::translate("package_type_$deliveryOptions->packageType")],
+        ];
+
+        $date = $deliveryOptions->getDateAsString();
+
+        if ($date) {
+            $rows[] = [Language::translate('delivery_moment'), $date];
+        }
+
+        if ($deliveryOptions->isPickup()) {
+            $rows[] = $this->createPickupLocationRow($deliveryOptions->pickupLocation, '<br/>');
+        }
+
+        return $rows;
     }
 
     /**

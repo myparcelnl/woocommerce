@@ -155,3 +155,37 @@ it('translates the carrier with the lowercase key that the translation files use
     expect(renderHook('renderTrackTraceInAccountOrderDetails', orderWithDeliveryType('pickup')))
         ->toContain('<td>carrier_postnl</td>');
 });
+
+it('renders no delivery options in order details when the order has no stored carrier', function () {
+    $order = wpFactory(WC_Order::class)->store();
+
+    expect(renderHook('renderTrackTraceInAccountOrderDetails', $order))->toBe('');
+});
+
+it('renders no delivery options in order details when the stored carrier is not available', function () {
+    $order = wpFactory(WC_Order::class)
+        ->withMeta([Pdk::get('metaKeyOrderData') => ['deliveryOptions' => ['carrier' => 'NOT_A_CARRIER']]])
+        ->store();
+
+    expect(renderHook('renderTrackTraceInAccountOrderDetails', $order))->toBe('');
+});
+
+it('renders the track and trace link without delivery options when the order has no stored carrier', function () {
+    factory(OrderSettings::class)
+        ->withTrackTraceInAccount(true)
+        ->store();
+
+    $shipment = factory(Shipment::class)
+        ->withBarcode('3SMYPA000000001')
+        ->withLinkConsumerPortal('https://example.com/track-trace')
+        ->make()
+        ->toStorableArray();
+
+    $order = wpFactory(WC_Order::class)
+        ->withMeta([Pdk::get('metaKeyOrderShipments') => [$shipment]])
+        ->store();
+
+    expect(renderHook('renderTrackTraceInAccountOrderDetails', $order))
+        ->toContain('https://example.com/track-trace')
+        ->not->toContain('<table');
+});
