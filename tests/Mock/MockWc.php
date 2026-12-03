@@ -22,6 +22,11 @@ class MockWc extends MockWcClass implements StaticMockInterface
     public $session;
 
     /**
+     * @var \MyParcelNL\WooCommerce\Tests\Mock\MockWcCountries
+     */
+    public $countries;
+
+    /**
      * @var string
      */
     public $version = '5.0.0';
@@ -34,6 +39,7 @@ class MockWc extends MockWcClass implements StaticMockInterface
         parent::__construct();
         $this->cart    = new MockWcCart();
         $this->session = new MockWcSession();
+        $this->countries = new MockWcCountries();
     }
 
     public static function getInstance(): self

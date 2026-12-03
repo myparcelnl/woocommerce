@@ -180,6 +180,7 @@ class WcPdkBootstrapper extends PdkBootstrapper
                 'trackTraceInOrderDetailsPriority' => 'mpwc_track_trace_in_order_details_priority',
                 'trackTraceInEmailText'            => 'mpwc_track_trace_in_email_text',
                 'trackTraceInOrderDetailsText'     => 'mpwc_track_trace_in_order_details_text',
+                'pickupLocationInEmailPriority'    => 'mpwc_pickup_location_in_email_priority',
 
                 /**
                  * Address fields
@@ -229,6 +230,8 @@ class WcPdkBootstrapper extends PdkBootstrapper
                 'trackTraceInOrderDetailsPriority' => 10,
                 'trackTraceInEmailText'            => null,
                 'trackTraceInOrderDetailsText'     => null,
+                // 19 shows the pickup location after the customer details, as in plugin v4.
+                'pickupLocationInEmailPriority'    => 19,
 
                 'fieldStreetClass'       => ['form-row-third', 'first'],
                 'fieldNumberClass'       => ['form-row-third'],

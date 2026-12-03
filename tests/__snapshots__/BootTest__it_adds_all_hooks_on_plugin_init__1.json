@@ -156,6 +156,9 @@
     "woocommerce_email_before_order_table": [
         "MyParcelNL\\WooCommerce\\Hooks\\TrackTraceHooks::renderTrackTraceInEmail"
     ],
+    "woocommerce_email_customer_details": [
+        "MyParcelNL\\WooCommerce\\Hooks\\TrackTraceHooks::renderPickupLocationInEmail"
+    ],
     "woocommerce_after_order_details": [
         "MyParcelNL\\WooCommerce\\Hooks\\TrackTraceHooks::renderTrackTraceInAccountOrderDetails"
     ],
