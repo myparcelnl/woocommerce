@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba91eba62ba020c1c8f5499aabc2ee35",
+    "content-hash": "f303d43c8cceb26f15a9dcd668b4f530",
     "packages": [
         {
             "name": "fruitcake/php-cors",
@@ -79,16 +79,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.0",
+            "version": "7.17.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654"
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f61ba5ea0a55032a55ddbb72cab7d307c1043654",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
                 "shasum": ""
             },
             "require": {
@@ -187,7 +187,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.2"
             },
             "funding": [
                 {
@@ -203,7 +203,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:49:11+00:00"
+            "time": "2026-12-01T23:28:22+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -471,22 +471,22 @@
         },
         {
             "name": "myparcelnl/pdk",
-            "version": "5.3.3",
+            "version": "5.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/myparcelnl/pdk.git",
-                "reference": "b0cb838de6d0ce7190b46e2c0a89551d8defebed"
+                "reference": "b317aaa3f69dd92f36e5b8082ef200f00cd13cca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/myparcelnl/pdk/zipball/b0cb838de6d0ce7190b46e2c0a89551d8defebed",
-                "reference": "b0cb838de6d0ce7190b46e2c0a89551d8defebed",
+                "url": "https://api.github.com/repos/myparcelnl/pdk/zipball/b317aaa3f69dd92f36e5b8082ef200f00cd13cca",
+                "reference": "b317aaa3f69dd92f36e5b8082ef200f00cd13cca",
                 "shasum": ""
             },
             "require": {
                 "ext-zip": "*",
                 "fruitcake/php-cors": "^1.2",
-                "myparcelnl/sdk": "^11.0.0-beta.37@beta",
+                "myparcelnl/sdk": "^11.4.0",
                 "php": ">=7.4.0",
                 "php-di/php-di": "^6.0.0",
                 "psr/log": "^1.0.0 || ^2.0.0 || ^3.0.0",
@@ -528,22 +528,22 @@
             "homepage": "https://myparcel.nl",
             "support": {
                 "issues": "https://github.com/myparcelnl/pdk/issues",
-                "source": "https://github.com/myparcelnl/pdk/tree/v5.3.3"
+                "source": "https://github.com/myparcelnl/pdk/tree/v5.3.4"
             },
-            "time": "2026-11-26T10:34:48+00:00"
+            "time": "2026-12-02T16:15:55+00:00"
         },
         {
             "name": "myparcelnl/sdk",
-            "version": "11.3.3",
+            "version": "11.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/myparcelnl/sdk.git",
-                "reference": "6cb1bf4acb0714f99eec4bb40ccf67a6915b24a4"
+                "reference": "65b878f54817295b58cc1d60dcfa3732155773d4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/myparcelnl/sdk/zipball/6cb1bf4acb0714f99eec4bb40ccf67a6915b24a4",
-                "reference": "6cb1bf4acb0714f99eec4bb40ccf67a6915b24a4",
+                "url": "https://api.github.com/repos/myparcelnl/sdk/zipball/65b878f54817295b58cc1d60dcfa3732155773d4",
+                "reference": "65b878f54817295b58cc1d60dcfa3732155773d4",
                 "shasum": ""
             },
             "require": {
@@ -597,9 +597,9 @@
             ],
             "support": {
                 "issues": "https://github.com/myparcelnl/sdk/issues",
-                "source": "https://github.com/myparcelnl/sdk/tree/v11.3.3"
+                "source": "https://github.com/myparcelnl/sdk/tree/v11.4.0"
             },
-            "time": "2026-11-26T16:15:17+00:00"
+            "time": "2026-12-01T10:17:30+00:00"
         },
         {
             "name": "php-di/invoker",
