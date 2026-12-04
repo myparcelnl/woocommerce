@@ -10,6 +10,7 @@ use MyParcelNL\Pdk\Base\PdkBootstrapper;
 use MyParcelNL\Pdk\Facade\Logger;
 use MyParcelNL\Pdk\Facade\Pdk;
 use MyParcelNL\Pdk\Shipment\Model\DeliveryOptions;
+use MyParcelNL\WooCommerce\Facade\Filter;
 use MyParcelNL\WooCommerce\Hooks\Contract\WordPressHooksInterface;
 use WC_Order;
 
@@ -62,6 +63,7 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
             $deliveryOptionsData = is_array($postData)
                 ? ($postData['extensions']["$namespace-delivery-options"] ?? null)
                 : null;
+            $deliveryOptionsData = $this->filterDeliveryOptions($deliveryOptionsData, $wcOrder);
 
             if (empty($deliveryOptionsData)) {
                 return;
@@ -99,12 +101,16 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
         try {
             $post                = wp_unslash(filter_input_array(INPUT_POST));
             $deliveryOptionsData = $post[Pdk::get('checkoutHiddenInputName')] ?? null;
+            $filteredData        = $this->filterDeliveryOptions(
+                empty($deliveryOptionsData) ? null : json_decode(stripslashes($deliveryOptionsData), true),
+                $wcOrder
+            );
 
-            if (empty($deliveryOptionsData)) {
+            if (empty($deliveryOptionsData) && empty($filteredData)) {
                 return;
             }
 
-            $deliveryOptions = new DeliveryOptions(json_decode(stripslashes($deliveryOptionsData), true));
+            $deliveryOptions = new DeliveryOptions($filteredData);
 
             $pdkOrder = $this->repository->get($wcOrder);
 
@@ -120,5 +126,27 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
                 ]
             );
         }
+    }
+
+    /**
+     * Lets code of third parties change the delivery options from the checkout, before they are saved to the order.
+     *
+     * @param  null|array $deliveryOptionsData Null when the checkout sent no delivery options.
+     */
+    private function filterDeliveryOptions(?array $deliveryOptionsData, WC_Order $wcOrder): array
+    {
+        $deliveryOptionsData = $deliveryOptionsData ?? [];
+        $filtered            = Filter::apply('placeOrderDeliveryOptions', $deliveryOptionsData, $wcOrder);
+
+        if (! is_array($filtered)) {
+            Logger::warning(
+                'The placeOrderDeliveryOptions filter did not return an array, using the unfiltered delivery options.',
+                ['type' => gettype($filtered)]
+            );
+
+            return $deliveryOptionsData;
+        }
+
+        return $filtered;
     }
 }
