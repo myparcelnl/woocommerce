@@ -3,23 +3,48 @@
 
 declare(strict_types=1);
 
-namespace MyParcelNL\WooCommerce\Hooks;
+namespace MyParcelNL\WooCommerce\Pdk\Hooks;
 
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface;
 use MyParcelNL\Pdk\Base\PdkBootstrapper;
+use MyParcelNL\Pdk\Base\Support\Arr;
+use MyParcelNL\Pdk\Facade\Logger;
 use MyParcelNL\Pdk\Facade\Pdk;
+use MyParcelNL\Pdk\Shipment\Model\DeliveryOptions;
 use MyParcelNL\Pdk\Tests\Bootstrap\TestBootstrapper;
 use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefCapabilitiesSharedCarrierV2;
-use MyParcelNL\WooCommerce\Pdk\Hooks\PdkCheckoutPlaceOrderHooks;
+use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentParametersCarrierName;
+use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentResponsesDeliveryOptionsPackageTypeV2;
 use MyParcelNL\WooCommerce\Tests\Uses\UsesMockWcPdkInstance;
 use WC_Order;
+use WP_REST_Request;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\WooCommerce\Tests\wpFactory;
 
 usesShared(new UsesMockWcPdkInstance());
 
+/*
+ * Shadow filter_input_array() within this namespace, so the classic checkout reads $_POST. The real
+ * filter_input_array(INPUT_POST) reads the request body of the SAPI, which is empty under the CLI
+ * test runner.
+ */
+if (! function_exists(__NAMESPACE__ . '\\filter_input_array')) {
+    function filter_input_array($type, $options = null, $addEmpty = true)
+    {
+        if (INPUT_POST === $type) {
+            return $_POST ?: null;
+        }
+
+        return \filter_input_array($type, $options, $addEmpty);
+    }
+}
+
 beforeEach(function () {
     TestBootstrapper::hasAccount();
+});
+
+afterEach(function () {
+    $_POST = [];
 });
 
 it('saves delivery options for the blocks checkout', function ($orderId, $deliveryOptions, $expectedCarrier) {
@@ -129,3 +154,156 @@ it('saves delivery options when the checkout body contains escaped characters', 
     expect($pdkOrder->getDeliveryOptions()->getCarrier()->carrier)
         ->toBe(RefCapabilitiesSharedCarrierV2::DHL_FOR_YOU);
 });
+
+/**
+ * Creates the request of the blocks checkout, which carries the delivery options in its raw body.
+ *
+ * @param  null|array $deliveryOptions Null for a checkout that sends no delivery options.
+ */
+function createBlocksCheckoutRequest(?array $deliveryOptions): WP_REST_Request
+{
+    $namespace = PdkBootstrapper::PLUGIN_NAMESPACE;
+    $request   = new WP_REST_Request();
+
+    $request->set_body(
+        json_encode(['extensions' => null === $deliveryOptions ? [] : ["$namespace-delivery-options" => $deliveryOptions]])
+    );
+
+    return $request;
+}
+
+/**
+ * Registers a callback on the place order filter that sets the package type to mailbox.
+ *
+ * @param  null|WC_Order $filteredOrder Receives the order that the filter passes to the callback.
+ */
+function setMailboxWithPlaceOrderFilter(?WC_Order &$filteredOrder = null): void
+{
+    add_filter(
+        'mpwc_checkout_place_order_delivery_options',
+        function (array $deliveryOptions, WC_Order $order) use (&$filteredOrder) {
+            $filteredOrder                  = $order;
+            $deliveryOptions['packageType'] = ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX;
+
+            return $deliveryOptions;
+        },
+        10,
+        2
+    );
+}
+
+it('saves the delivery options that a filter changes when an order is placed', function (callable $placeOrder) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(4)
+        ->make();
+
+    setMailboxWithPlaceOrderFilter($filteredOrder);
+
+    $placeOrder($wcOrder, [
+        'carrier'     => ShipmentParametersCarrierName::POSTNL,
+        'packageType' => DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME,
+    ]);
+
+    $deliveryOptions = Pdk::get(PdkOrderRepositoryInterface::class)
+        ->get($wcOrder->get_id())
+        ->getDeliveryOptions();
+
+    expect($filteredOrder)
+        ->toBe($wcOrder)
+        ->and($deliveryOptions->packageType)
+        ->toBe(ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX)
+        ->and($deliveryOptions->getCarrier()->carrier)
+        ->toBe(RefCapabilitiesSharedCarrierV2::POSTNL);
+})->with('checkouts');
+
+it('saves the delivery options from a filter when the checkout sends none', function (callable $placeOrder) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(5)
+        ->make();
+
+    setMailboxWithPlaceOrderFilter();
+
+    $placeOrder($wcOrder, null);
+
+    $pdkOrder = Pdk::get(PdkOrderRepositoryInterface::class)->get($wcOrder->get_id());
+
+    expect($pdkOrder->getDeliveryOptions()->packageType)
+        ->toBe(ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX);
+})->with('checkouts');
+
+it('saves the delivery options from the checkout when the filter does not return an array', function (
+    callable $placeOrder
+) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(7)
+        ->make();
+
+    // The mock apply_filters replaces null with the input value, so return another non-array.
+    add_filter('mpwc_checkout_place_order_delivery_options', function () {
+        return false;
+    });
+
+    $placeOrder($wcOrder, [
+        'carrier'     => ShipmentParametersCarrierName::POSTNL,
+        'packageType' => ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX,
+    ]);
+
+    $pdkOrder = Pdk::get(PdkOrderRepositoryInterface::class)->get($wcOrder->get_id());
+
+    expect($pdkOrder->getDeliveryOptions()->packageType)
+        ->toBe(ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX)
+        ->and(Arr::last(Logger::getLogs()))
+        ->toEqual([
+            'level'   => 'warning',
+            'message' => '[PDK]: The placeOrderDeliveryOptions filter did not return an array, using the unfiltered delivery options.',
+            'context' => ['type' => 'boolean'],
+        ]);
+})->with('checkouts');
+
+it('saves the order data when the classic checkout sends delivery options without a selection', function () {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(8)
+        ->make();
+
+    $_POST[Pdk::get('checkoutHiddenInputName')] = json_encode(null);
+
+    Pdk::get(PdkCheckoutPlaceOrderHooks::class)->saveDeliveryOptions($wcOrder->get_id(), [], $wcOrder);
+
+    expect(wc_get_order($wcOrder->get_id())->get_meta(Pdk::get('metaKeyOrderData')))->not->toBeEmpty();
+});
+
+it('does not apply the place order filter when it reads an order', function () {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(6)
+        ->make();
+
+    $calls = 0;
+
+    add_filter('mpwc_checkout_place_order_delivery_options', function (array $deliveryOptions) use (&$calls) {
+        $calls++;
+
+        return $deliveryOptions;
+    });
+
+    Pdk::get(PdkOrderRepositoryInterface::class)->get($wcOrder->get_id());
+
+    expect($calls)->toBe(0);
+});
+
+dataset('checkouts', [
+    'classic checkout' => function () {
+        return function (WC_Order $wcOrder, ?array $deliveryOptions): void {
+            if (null !== $deliveryOptions) {
+                $_POST[Pdk::get('checkoutHiddenInputName')] = json_encode($deliveryOptions);
+            }
+
+            Pdk::get(PdkCheckoutPlaceOrderHooks::class)->saveDeliveryOptions($wcOrder->get_id(), [], $wcOrder);
+        };
+    },
+    'blocks checkout'  => function () {
+        return function (WC_Order $wcOrder, ?array $deliveryOptions): void {
+            Pdk::get(PdkCheckoutPlaceOrderHooks::class)
+                ->saveBlocksDeliveryOptions($wcOrder, createBlocksCheckoutRequest($deliveryOptions));
+        };
+    },
+]);

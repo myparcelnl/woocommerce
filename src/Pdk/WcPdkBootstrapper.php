@@ -213,6 +213,7 @@ class WcPdkBootstrapper extends PdkBootstrapper
                 'deliveryOptionsPosition'          => 'mpwc_checkout_delivery_options_position',
                 'deliveryOptionsPositions'         => 'mpwc_checkout_delivery_options_positions',
                 'orderDeliveryOptions'             => 'mpwc_checkout_order_delivery_options',
+                'placeOrderDeliveryOptions'        => 'mpwc_checkout_place_order_delivery_options',
                 'showDeliveryOptions'              => 'mpwc_checkout_show_delivery_options',
 
                 /**
