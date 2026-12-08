@@ -9,14 +9,14 @@
     "build:test": "vite build --mode test"
   },
   "dependencies": {
-    "@myparcel-dev/pdk-admin": "^2.2.2",
-    "@myparcel-dev/pdk-admin-preset-dashicons": "^2.2.2",
-    "@myparcel-dev/pdk-admin-preset-default": "^2.2.2",
+    "@myparcel-dev/pdk-admin": "^2.4.2",
+    "@myparcel-dev/pdk-admin-preset-dashicons": "^2.4.2",
+    "@myparcel-dev/pdk-admin-preset-default": "^2.4.2",
     "@myparcel-dev/ts-utils": "^1.15.0",
     "@vueuse/core": "^10.11.1"
   },
   "devDependencies": {
-    "@myparcel-dev/pdk-admin-component-tests": "^2.2.8",
+    "@myparcel-dev/pdk-admin-component-tests": "^2.4.2",
     "@myparcel-woocommerce/vite-config": "workspace:*",
     "@types/jquery": "^3.5.30",
     "@types/select2": "^4.0.57",
