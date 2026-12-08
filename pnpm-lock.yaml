@@ -196,8 +196,8 @@ importers:
         specifier: ^1.4.0
         version: 1.4.1(eslint@8.57.1(supports-color@10.2.2))(prettier@2.8.8)(supports-color@10.2.2)(typescript@5.9.3)
       '@myparcel-dev/pdk-app-builder':
-        specifier: ^4.1.4
-        version: 4.1.5(supports-color@10.2.2)
+        specifier: ^4.1.6
+        version: 4.1.6(supports-color@10.2.2)
       '@myparcel-dev/prettier-config':
         specifier: ^2.0.1
         version: 2.0.3
@@ -292,14 +292,14 @@ importers:
   views/backend/admin:
     dependencies:
       '@myparcel-dev/pdk-admin':
-        specifier: ^2.2.2
-        version: 2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)
+        specifier: ^2.4.2
+        version: 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
       '@myparcel-dev/pdk-admin-preset-dashicons':
-        specifier: ^2.2.2
-        version: 2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)
+        specifier: ^2.4.2
+        version: 2.4.2(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)
       '@myparcel-dev/pdk-admin-preset-default':
-        specifier: ^2.2.2
-        version: 2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)
+        specifier: ^2.4.2
+        version: 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
       '@myparcel-dev/ts-utils':
         specifier: ^1.15.0
         version: 1.15.3
@@ -308,8 +308,8 @@ importers:
         version: 10.11.1(vue@3.4.31(typescript@5.9.3))
     devDependencies:
       '@myparcel-dev/pdk-admin-component-tests':
-        specifier: ^2.2.8
-        version: 2.4.1(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))
+        specifier: ^2.4.2
+        version: 2.4.2(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))
       '@myparcel-woocommerce/vite-config':
         specifier: workspace:*
         version: link:../../vite-config
@@ -359,8 +359,8 @@ importers:
   views/blocks/delivery-options:
     dependencies:
       '@myparcel-dev/pdk-checkout':
-        specifier: ^2.2.0
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
     devDependencies:
       '@myparcel-woocommerce/webpack-config':
         specifier: workspace:*
@@ -396,14 +396,14 @@ importers:
   views/frontend/checkout-address-widget:
     dependencies:
       '@myparcel-dev/pdk-checkout':
-        specifier: ^2.2.0
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/pdk-checkout-common':
-        specifier: ^2.2.0
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/pdk-common':
-        specifier: ^2.3.1
-        version: 2.3.1(typescript@5.9.3)
+        specifier: ^2.3.2
+        version: 2.3.2(typescript@5.9.3)
       '@myparcel-woocommerce/frontend-common':
         specifier: workspace:^
         version: link:../common
@@ -430,11 +430,11 @@ importers:
   views/frontend/checkout-core:
     dependencies:
       '@myparcel-dev/pdk-checkout':
-        specifier: ^2.2.0
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/pdk-checkout-common':
-        specifier: ^2.2.3
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-woocommerce/frontend-checkout-delivery-options':
         specifier: workspace:*
         version: link:../checkout-delivery-options
@@ -458,11 +458,11 @@ importers:
   views/frontend/checkout-delivery-options:
     dependencies:
       '@myparcel-dev/pdk-checkout':
-        specifier: ^2.2.0
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/pdk-common':
-        specifier: ^2.3.1
-        version: 2.3.1(typescript@5.9.3)
+        specifier: ^2.3.2
+        version: 2.3.2(typescript@5.9.3)
       '@myparcel-dev/ts-utils':
         specifier: ^1.15.0
         version: 1.15.3
@@ -489,11 +489,11 @@ importers:
   views/frontend/checkout-separate-address-fields:
     dependencies:
       '@myparcel-dev/pdk-checkout':
-        specifier: ^2.2.0
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/pdk-checkout-common':
-        specifier: ^2.2.3
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/ts-utils':
         specifier: ^1.15.0
         version: 1.15.3
@@ -520,8 +520,8 @@ importers:
   views/frontend/checkout-tax-fields:
     dependencies:
       '@myparcel-dev/pdk-checkout':
-        specifier: ^2.2.0
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/ts-utils':
         specifier: ^1.15.0
         version: 1.15.3
@@ -545,11 +545,11 @@ importers:
   views/frontend/common:
     dependencies:
       '@myparcel-dev/pdk-checkout':
-        specifier: ^2.2.3
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
       '@myparcel-dev/pdk-checkout-common':
-        specifier: ^2.2.3
-        version: 2.2.3(typescript@5.9.3)
+        specifier: ^2.2.4
+        version: 2.2.4(typescript@5.9.3)
     devDependencies:
       '@myparcel-woocommerce/vite-config':
         specifier: workspace:*
@@ -2027,51 +2027,51 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
-  '@myparcel-dev/pdk-admin-component-tests@2.4.1':
-    resolution: {integrity: sha512-D9CzQXzimoTft2toouh5Cp4FhZtQ/IvdkI3JQEpviJwCZGVNrugRy+MvaPhnxeP7ChUsxFW+kkY3NJeQrPe+Ow==}
+  '@myparcel-dev/pdk-admin-component-tests@2.4.2':
+    resolution: {integrity: sha512-DCEltKMclrutXbxc4HGJFGHkTEZM3tHXy+nam4mJJESaPQG7GZ7FBue3lE1B78FUhlg/ksXAIiEeM4QfRX2KBw==}
     engines: {node: '>=20'}
     peerDependencies:
       vue: 3.4.31
 
-  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.1':
-    resolution: {integrity: sha512-SE1Wmxt7F49mbs9ME50q/biop+IYSdRJhhjWhQub4lWHiotNHARcGmj96l1wL1Wqq/wnPoHndQbOjFfWxuczFg==}
+  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.2':
+    resolution: {integrity: sha512-SCBXdesJaqacKvozebLTxOdnOSSNQFIZt1nKaqTxKtwOfQ9J5JqysbS9HDmUlCfVx+xykNL7hs5wElfE2joQVg==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-admin-preset-default@2.4.1':
-    resolution: {integrity: sha512-CA+gkHEsCeE5xO36q0lrvOdoBdHzanXA1g19+cI9VtVpHe1IMgBXHrO//jtGlBmhMqd9ZcFuUqC5lg0/b1SrnA==}
+  '@myparcel-dev/pdk-admin-preset-default@2.4.2':
+    resolution: {integrity: sha512-5PzivlbODHfQf2VpL1df/98ARkIJP6z3nEPWT8z9dJr5T/QsvCVRvtQ/VQqiGuS6+fAQnA0fcINXJly16NBzzA==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-admin@2.4.1':
-    resolution: {integrity: sha512-/n7vPSsxylOm7Q8AJw/NKJtkOSQOLyNWO5SWnaI82Fon5GtjIsDND0yiuZAvPsyPNa6x4ef8ktvxfsBlEjQmpA==}
+  '@myparcel-dev/pdk-admin@2.4.2':
+    resolution: {integrity: sha512-dJWUsv1Zw9GaA/sbSRCjrzJkeAd85pCwEuhrDPLqiT5Opbq3lKOyfuWwvC627apF3B0BGOHn3BfuZe7XaZylPw==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-app-builder@4.1.5':
-    resolution: {integrity: sha512-WOxnvzhFAZK+Dn89541fbkee3lRgkOtqVKf0BR7Xi/CBYP2EkyztgMj1jm5qpNKxVvaXzRHaYeVse0ILxU0odg==}
+  '@myparcel-dev/pdk-app-builder@4.1.6':
+    resolution: {integrity: sha512-O5lFpJfGRR6qjTS7Z6Rz9KY5J0Doid+4Qj3X6UFkIq2Sv3y+JTbrhx4OhSn70sAOLaARDtn8twl44OdGWid4gg==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@myparcel-dev/pdk-checkout-common@2.2.3':
-    resolution: {integrity: sha512-TYdmeS589maM+nnlU5l1QXBw9X8kzqvUPWD87Xx+nSXXChowken1cgmLrAjIB+pB36VV90ZJTScBXxecxES/Zw==}
+  '@myparcel-dev/pdk-checkout-common@2.2.4':
+    resolution: {integrity: sha512-5mHkAZ2IX1X/TLALIWxdDc8d+uhZhW+ZxvapUV2S4Dt1VwnbKqR8ENdJ3ptmz/H9B7q8NzOzQuJOLOp88v3tng==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-checkout-delivery-options@2.2.3':
-    resolution: {integrity: sha512-Fqqgq73qj6Gtj/UG+8PrSglqzvtcGkuG81Uqqavy8Zom713nZQNWXcmgqY/1A/+i2qZ7BC8dttWgi3w9RRf16w==}
+  '@myparcel-dev/pdk-checkout-delivery-options@2.2.4':
+    resolution: {integrity: sha512-03L4111rOU7xnrmxy2SdeCnyLb16mjYzzz5WLWQDnveqW+/d70IJOEPyF4r9N1tOJANchBY7UL2sajit436WgA==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-checkout-separate-address-fields@2.2.3':
-    resolution: {integrity: sha512-mxkRt6i0cNMX3uKcVOU2ev9TmSVtVrRBMKSLh2kWMiqBLJjorYoTjZtHjE7WRXsGM/mNjmFRGUYBMm/kjLOhkg==}
+  '@myparcel-dev/pdk-checkout-separate-address-fields@2.2.4':
+    resolution: {integrity: sha512-yI18rVWxO3/QXvsAeA2sG6bNTGH5tPtMGIqIpGBKQSeLuvMsAG88e4MuLw6IW0PtjvPAH0R3Gdu8zo+5EMBQeg==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-checkout-tax-fields@2.2.3':
-    resolution: {integrity: sha512-xNwEoqrInYX8e3taFwX80vquGRRS5i52Du0lBpDpBkPU42lBDKGtWVNGK1/uDwPAY7Vq3bZFVJp91E0aqW/lxw==}
+  '@myparcel-dev/pdk-checkout-tax-fields@2.2.4':
+    resolution: {integrity: sha512-zETJGI5g00RWeXapGZSlAhcl9pD8xAtlTxxF8LsruIUxxrJKwVR3tUnVbdQXhCUQVIpIFs4aQMLsS2uXiKFMUg==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-checkout@2.2.3':
-    resolution: {integrity: sha512-4MdOW8nnVw+RjpPuW2gdIB1SjUBclufnrg6/+UhNhBpZQ7AqHcLqlwcceq5N6ltMXOlFLwbvYEO5bIgiH5q8xw==}
+  '@myparcel-dev/pdk-checkout@2.2.4':
+    resolution: {integrity: sha512-AkI8e2AtaEOruyolQHgxcQm3mGVa0hCLAnjlcG4lrLKTjFvnFL6vGJrUG5gG9fAOBB/Vt9T6OZ63eQ2f6Wsfuw==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-common@2.3.1':
-    resolution: {integrity: sha512-8FIVIXLkN7NchVYk0L+bds4CsM7E8cUYllhIUugebQNdiKalZnMBnCNSeD79LDsIC2dJ6iH+bgKQBd/dcsF+5g==}
+  '@myparcel-dev/pdk-common@2.3.2':
+    resolution: {integrity: sha512-hceU9KK37E08+3CVU8cnWTbHgFXgCxQQuUTt8OsNnstPlf6NiKT2e9+wqv/K+2X52831hKuHoYqpb1Ys+cmoUg==}
     engines: {node: '>=20'}
 
   '@myparcel-dev/prettier-config@2.0.3':
@@ -12962,11 +12962,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@myparcel-dev/pdk-admin-component-tests@2.4.1(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))':
+  '@myparcel-dev/pdk-admin-component-tests@2.4.2(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))':
     dependencies:
-      '@myparcel-dev/pdk-admin': 2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/pdk-admin': 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
+      '@myparcel-dev/vue-form-builder': 1.0.0-beta.42.6(vue@3.4.31(typescript@5.9.3))
       '@pinia/testing': 0.1.6(pinia@2.2.4(typescript@5.9.3)(vue@3.4.31(typescript@5.9.3)))(vue@3.4.31(typescript@5.9.3))
       '@vue/test-utils': 2.5.1(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(vue@3.4.31(typescript@5.9.3))
+      lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)
       pinia: 2.2.4(typescript@5.9.3)(vue@3.4.31(typescript@5.9.3))
       vitest: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.0))
       vue: 3.4.31(typescript@5.9.3)
@@ -12986,22 +12989,29 @@ snapshots:
       - '@vue/server-renderer'
       - happy-dom
       - jsdom
+      - lodash
+      - lodash-es
       - msw
       - typescript
       - vite
 
-  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)':
+  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.2(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)':
     dependencies:
-      '@myparcel-dev/pdk-admin': 2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/pdk-admin': 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)
       vue: 3.4.31(typescript@5.9.3)
     transitivePeerDependencies:
       - '@types/lodash-es'
       - '@vue/composition-api'
+      - lodash
+      - lodash-es
       - typescript
 
-  '@myparcel-dev/pdk-admin-preset-default@2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)':
+  '@myparcel-dev/pdk-admin-preset-default@2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)':
     dependencies:
-      '@myparcel-dev/pdk-admin': 2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/constants': 2.10.0
+      '@myparcel-dev/pdk-admin': 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
       '@myparcel-dev/ts-utils': 1.15.3
       '@vuepic/vue-datepicker': 11.0.2(vue@3.4.31(typescript@5.9.3))
       '@vueuse/core': 10.11.1(vue@3.4.31(typescript@5.9.3))
@@ -13011,12 +13021,14 @@ snapshots:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-admin@2.4.1(@types/lodash-es@4.17.12)(typescript@5.9.3)':
+  '@myparcel-dev/pdk-admin@2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)':
     dependencies:
       '@myparcel-dev/constants': 2.10.0
-      '@myparcel-dev/pdk-common': 2.3.1(typescript@5.9.3)
+      '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
       '@myparcel-dev/sdk': 5.1.9
+      '@myparcel-dev/ts-utils': 1.15.3
       '@myparcel-dev/vue-form-builder': 1.0.0-beta.42.6(vue@3.4.31(typescript@5.9.3))
+      '@tanstack/query-core': 4.43.0
       '@tanstack/vue-query': 4.43.0(vue@3.4.31(typescript@5.9.3))
       '@vueuse/core': 10.11.1(vue@3.4.31(typescript@5.9.3))
       lodash: 4.18.1
@@ -13029,7 +13041,7 @@ snapshots:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-app-builder@4.1.5(supports-color@10.2.2)':
+  '@myparcel-dev/pdk-app-builder@4.1.6(supports-color@10.2.2)':
     dependencies:
       '@myparcel-dev/google-docs-importer': 1.0.2(supports-color@10.2.2)
       '@myparcel-dev/ts-utils': 1.15.3
@@ -13043,54 +13055,60 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@myparcel-dev/pdk-checkout-common@2.2.3(typescript@5.9.3)':
+  '@myparcel-dev/pdk-checkout-common@2.2.4(typescript@5.9.3)':
     dependencies:
       '@myparcel-dev/constants': 2.10.0
       '@myparcel-dev/delivery-options': 7.5.0(typescript@5.9.3)
-      '@myparcel-dev/pdk-common': 2.3.1(typescript@5.9.3)
+      '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
+      '@myparcel-dev/ts-utils': 1.15.3
       radash: 12.1.0
     transitivePeerDependencies:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-checkout-delivery-options@2.2.3(typescript@5.9.3)':
+  '@myparcel-dev/pdk-checkout-delivery-options@2.2.4(typescript@5.9.3)':
     dependencies:
+      '@myparcel-dev/constants': 2.10.0
       '@myparcel-dev/delivery-options': 7.5.0(typescript@5.9.3)
-      '@myparcel-dev/pdk-checkout-common': 2.2.3(typescript@5.9.3)
+      '@myparcel-dev/pdk-checkout-common': 2.2.4(typescript@5.9.3)
+      '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
       '@myparcel-dev/ts-utils': 1.15.3
     transitivePeerDependencies:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-checkout-separate-address-fields@2.2.3(typescript@5.9.3)':
+  '@myparcel-dev/pdk-checkout-separate-address-fields@2.2.4(typescript@5.9.3)':
     dependencies:
-      '@myparcel-dev/pdk-checkout-common': 2.2.3(typescript@5.9.3)
+      '@myparcel-dev/pdk-checkout-common': 2.2.4(typescript@5.9.3)
+      '@myparcel-dev/ts-utils': 1.15.3
     transitivePeerDependencies:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-checkout-tax-fields@2.2.3(typescript@5.9.3)':
+  '@myparcel-dev/pdk-checkout-tax-fields@2.2.4(typescript@5.9.3)':
     dependencies:
       '@myparcel-dev/constants': 2.10.0
-      '@myparcel-dev/pdk-checkout-common': 2.2.3(typescript@5.9.3)
+      '@myparcel-dev/pdk-checkout-common': 2.2.4(typescript@5.9.3)
     transitivePeerDependencies:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-checkout@2.2.3(typescript@5.9.3)':
+  '@myparcel-dev/pdk-checkout@2.2.4(typescript@5.9.3)':
     dependencies:
-      '@myparcel-dev/pdk-checkout-common': 2.2.3(typescript@5.9.3)
-      '@myparcel-dev/pdk-checkout-delivery-options': 2.2.3(typescript@5.9.3)
-      '@myparcel-dev/pdk-checkout-separate-address-fields': 2.2.3(typescript@5.9.3)
-      '@myparcel-dev/pdk-checkout-tax-fields': 2.2.3(typescript@5.9.3)
+      '@myparcel-dev/delivery-options': 7.5.0(typescript@5.9.3)
+      '@myparcel-dev/pdk-checkout-common': 2.2.4(typescript@5.9.3)
+      '@myparcel-dev/pdk-checkout-delivery-options': 2.2.4(typescript@5.9.3)
+      '@myparcel-dev/pdk-checkout-separate-address-fields': 2.2.4(typescript@5.9.3)
+      '@myparcel-dev/pdk-checkout-tax-fields': 2.2.4(typescript@5.9.3)
     transitivePeerDependencies:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-common@2.3.1(typescript@5.9.3)':
+  '@myparcel-dev/pdk-common@2.3.2(typescript@5.9.3)':
     dependencies:
       '@myparcel-dev/constants': 2.10.0
       '@myparcel-dev/delivery-options': 7.5.0(typescript@5.9.3)
+      '@myparcel-dev/sdk': 5.1.9
     transitivePeerDependencies:
       - '@vue/composition-api'
       - typescript

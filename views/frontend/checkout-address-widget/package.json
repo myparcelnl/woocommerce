@@ -10,9 +10,9 @@
     "build:test": "vite build --mode test"
   },
   "dependencies": {
-    "@myparcel-dev/pdk-checkout": "^2.2.0",
-    "@myparcel-dev/pdk-checkout-common": "^2.2.0",
-    "@myparcel-dev/pdk-common": "^2.3.1",
+    "@myparcel-dev/pdk-checkout": "^2.2.4",
+    "@myparcel-dev/pdk-checkout-common": "^2.2.4",
+    "@myparcel-dev/pdk-common": "^2.3.2",
     "@myparcel-woocommerce/frontend-common": "workspace:^",
     "mypa-address-widget": "^1.9.0",
     "vue": "^3.5.43"

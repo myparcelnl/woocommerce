@@ -5,8 +5,8 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@myparcel-dev/pdk-checkout": "^2.2.3",
-    "@myparcel-dev/pdk-checkout-common": "^2.2.3"
+    "@myparcel-dev/pdk-checkout": "^2.2.4",
+    "@myparcel-dev/pdk-checkout-common": "^2.2.4"
   },
   "devDependencies": {
     "@myparcel-woocommerce/vite-config": "workspace:*",

@@ -9,7 +9,7 @@
     "build:test": "vite build --mode test"
   },
   "dependencies": {
-    "@myparcel-dev/pdk-checkout": "^2.2.0",
+    "@myparcel-dev/pdk-checkout": "^2.2.4",
     "@myparcel-dev/ts-utils": "^1.15.0"
   },
   "devDependencies": {

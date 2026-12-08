@@ -13,7 +13,7 @@
     "build:dev": "wp-scripts build --mode=development"
   },
   "dependencies": {
-    "@myparcel-dev/pdk-checkout": "^2.2.0"
+    "@myparcel-dev/pdk-checkout": "^2.2.4"
   },
   "devDependencies": {
     "@myparcel-woocommerce/webpack-config": "workspace:*",
