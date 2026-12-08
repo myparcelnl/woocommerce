@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.14.0](https://github.com/myparcelnl/woocommerce/compare/v6.13.4...v6.14.0) (2026-12-08)
+
+### :sparkles: New Features
+
+* **admin:** show the chosen pickup location of an order ([#2073](https://github.com/myparcelnl/woocommerce/issues/2073)) ([d626cb2](https://github.com/myparcelnl/woocommerce/commit/d626cb23a8dbc213203a87a5376b6a18639afa5a)), closes [myparcelnl/js-pdk#541](https://github.com/myparcelnl/js-pdk/issues/541) [myparcelnl/pdk#245](https://github.com/myparcelnl/pdk/issues/245)
+* show the chosen pickup location in order confirmation, email, and account ([#2069](https://github.com/myparcelnl/woocommerce/issues/2069)) ([08949e7](https://github.com/myparcelnl/woocommerce/commit/08949e7d65ef50410cba94afc178559d6eb75b8a)), closes [#1980](https://github.com/myparcelnl/woocommerce/issues/1980)
+
+### :bug: Bug Fixes
+
+* **webhook:** skip shipment webhooks for orders that do not exist in the shop ([#2070](https://github.com/myparcelnl/woocommerce/issues/2070)) ([264cd33](https://github.com/myparcelnl/woocommerce/commit/264cd33cb46469b570771d650aab8ffb47010947))
+
 ## [6.13.4](https://github.com/myparcelnl/woocommerce/compare/v6.13.3...v6.13.4) (2026-12-01)
 
 ### :bug: Bug Fixes
