@@ -17,6 +17,7 @@ minimumReleaseAgeExclude:
   - '@myparcel-dev/*'
   - '@myparcel-eslint/*'
   - '@myparcel-pdk/*'
+  - 'mypa-address-widget'
 
 overrides:
   '@typescript-eslint/eslint-plugin': ^5.0.0
