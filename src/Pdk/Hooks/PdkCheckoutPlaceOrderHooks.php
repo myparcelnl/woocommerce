@@ -101,12 +101,15 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
         try {
             $post                = wp_unslash(filter_input_array(INPUT_POST));
             $deliveryOptionsData = $post[Pdk::get('checkoutHiddenInputName')] ?? null;
-            $filteredData        = $this->filterDeliveryOptions(
-                empty($deliveryOptionsData) ? null : json_decode(stripslashes($deliveryOptionsData), true),
-                $wcOrder
-            );
+            $checkoutData        = empty($deliveryOptionsData)
+                ? null
+                : json_decode(stripslashes($deliveryOptionsData), true);
+            $filteredData        = $this->filterDeliveryOptions($checkoutData, $wcOrder);
 
-            if (empty($deliveryOptionsData) && empty($filteredData)) {
+            // The classic checkout sends "null" when the customer made no selection. Keep saving the defaults then.
+            $sentWithoutSelection = ! empty($deliveryOptionsData) && empty($checkoutData);
+
+            if (empty($filteredData) && ! $sentWithoutSelection) {
                 return;
             }
 

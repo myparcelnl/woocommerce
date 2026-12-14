@@ -260,6 +260,23 @@ it('saves the delivery options from the checkout when the filter does not return
         ]);
 })->with('checkouts');
 
+it('saves no delivery options when the filter returns an empty array', function (callable $placeOrder) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(9)
+        ->make();
+
+    add_filter('mpwc_checkout_place_order_delivery_options', function () {
+        return [];
+    });
+
+    $placeOrder($wcOrder, [
+        'carrier'     => ShipmentParametersCarrierName::POSTNL,
+        'packageType' => ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX,
+    ]);
+
+    expect(wc_get_order($wcOrder->get_id())->get_meta(Pdk::get('metaKeyOrderData')))->toBeEmpty();
+})->with('checkouts');
+
 it('saves the order data when the classic checkout sends delivery options without a selection', function () {
     $wcOrder = wpFactory(WC_Order::class)
         ->withId(8)
