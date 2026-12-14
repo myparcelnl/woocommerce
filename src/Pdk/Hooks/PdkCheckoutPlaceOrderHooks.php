@@ -51,6 +51,11 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
         $namespace = PdkBootstrapper::PLUGIN_NAMESPACE;
 
         try {
+            // The Store API also fires this hook for a PUT or PATCH of the checkout, which carries no delivery options.
+            if ('POST' !== $request->get_method()) {
+                return;
+            }
+
             $body = $request->get_body();
 
             if (! is_string($body) || '' === $body) {

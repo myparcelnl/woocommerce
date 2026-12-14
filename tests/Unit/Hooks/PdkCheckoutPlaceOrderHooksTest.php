@@ -15,9 +15,11 @@ use MyParcelNL\Pdk\Tests\Bootstrap\TestBootstrapper;
 use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefCapabilitiesSharedCarrierV2;
 use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentParametersCarrierName;
 use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentResponsesDeliveryOptionsPackageTypeV2;
+use MyParcelNL\WooCommerce\Contract\WpFilterServiceInterface;
 use MyParcelNL\WooCommerce\Tests\Uses\UsesMockWcPdkInstance;
 use WC_Order;
 use WP_REST_Request;
+use function MyParcelNL\Pdk\Tests\mockPdkProperties;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\WooCommerce\Tests\wpFactory;
 
@@ -71,6 +73,11 @@ it('saves delivery options for the blocks checkout', function ($orderId, $delive
         public function get_body(): string
         {
             return $this->body;
+        }
+
+        public function get_method(): string
+        {
+            return 'POST';
         }
     };
 
@@ -141,6 +148,11 @@ it('saves delivery options when the checkout body contains escaped characters', 
         {
             return $this->body;
         }
+
+        public function get_method(): string
+        {
+            return 'POST';
+        }
     };
 
     $wcOrder = wpFactory(WC_Order::class)
@@ -159,11 +171,12 @@ it('saves delivery options when the checkout body contains escaped characters', 
  * Creates the request of the blocks checkout, which carries the delivery options in its raw body.
  *
  * @param  null|array $deliveryOptions Null for a checkout that sends no delivery options.
+ * @param  string     $method          POST places the order, PUT and PATCH update the checkout.
  */
-function createBlocksCheckoutRequest(?array $deliveryOptions): WP_REST_Request
+function createBlocksCheckoutRequest(?array $deliveryOptions, string $method = 'POST'): WP_REST_Request
 {
     $namespace = PdkBootstrapper::PLUGIN_NAMESPACE;
-    $request   = new WP_REST_Request();
+    $request   = new WP_REST_Request($method);
 
     $request->set_body(
         json_encode(['extensions' => null === $deliveryOptions ? [] : ["$namespace-delivery-options" => $deliveryOptions]])
@@ -190,6 +203,43 @@ function setMailboxWithPlaceOrderFilter(?WC_Order &$filteredOrder = null): void
         10,
         2
     );
+}
+
+/**
+ * Counts how often the plugin applies the place order filter. The mock add_filter() drops a callback
+ * after one call, so a counter in the callback does not see a second call.
+ *
+ * @param  null|int $calls Receives the number of calls.
+ */
+function countPlaceOrderFilterCalls(?int &$calls): void
+{
+    $calls = 0;
+
+    mockPdkProperties([
+        WpFilterServiceInterface::class => new class(Pdk::get(WpFilterServiceInterface::class), $calls) implements
+            WpFilterServiceInterface {
+            /** @var int */
+            private $calls;
+
+            /** @var WpFilterServiceInterface */
+            private $service;
+
+            public function __construct(WpFilterServiceInterface $service, int &$calls)
+            {
+                $this->service = $service;
+                $this->calls   = &$calls;
+            }
+
+            public function apply(string $name, $value, ...$args)
+            {
+                if ('placeOrderDeliveryOptions' === $name) {
+                    $this->calls++;
+                }
+
+                return $this->service->apply($name, $value, ...$args);
+            }
+        },
+    ]);
 }
 
 it('saves the delivery options that a filter changes when an order is placed', function (callable $placeOrder) {
@@ -288,6 +338,53 @@ it('saves the order data when the classic checkout sends delivery options withou
 
     expect(wc_get_order($wcOrder->get_id())->get_meta(Pdk::get('metaKeyOrderData')))->not->toBeEmpty();
 });
+
+it('applies the place order filter once when an order is placed', function (callable $placeOrder) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(10)
+        ->make();
+
+    countPlaceOrderFilterCalls($calls);
+
+    $placeOrder($wcOrder, [
+        'carrier'     => ShipmentParametersCarrierName::POSTNL,
+        'packageType' => DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME,
+    ]);
+
+    expect($calls)->toBe(1);
+})->with('checkouts');
+
+it('does not apply the place order filter when the blocks checkout updates an order', function (string $method) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(11)
+        ->make();
+    $hooks   = Pdk::get(PdkCheckoutPlaceOrderHooks::class);
+
+    $hooks->saveBlocksDeliveryOptions(
+        $wcOrder,
+        createBlocksCheckoutRequest([
+            'carrier'     => ShipmentParametersCarrierName::POSTNL,
+            'packageType' => DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME,
+        ])
+    );
+
+    setMailboxWithPlaceOrderFilter();
+    countPlaceOrderFilterCalls($calls);
+
+    // An update of the checkout carries no delivery options.
+    $hooks->saveBlocksDeliveryOptions($wcOrder, createBlocksCheckoutRequest(null, $method));
+
+    $deliveryOptions = Pdk::get(PdkOrderRepositoryInterface::class)
+        ->get($wcOrder->get_id())
+        ->getDeliveryOptions();
+
+    expect($calls)
+        ->toBe(0)
+        ->and($deliveryOptions->getCarrier()->carrier)
+        ->toBe(RefCapabilitiesSharedCarrierV2::POSTNL)
+        ->and($deliveryOptions->packageType)
+        ->toBe(DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME);
+})->with(['PUT', 'PATCH']);
 
 it('does not apply the place order filter when it reads an order', function () {
     $wcOrder = wpFactory(WC_Order::class)
