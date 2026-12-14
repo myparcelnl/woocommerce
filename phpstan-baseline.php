@@ -62,12 +62,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Migration/Pdk/SettingsMigration.php',
 ];
 $ignoreErrors[] = [
-	// identifier: nullCoalesce.variable
-	'message' => '#^Variable \\$deliveryOptionsData on left side of \\?\\? is never defined\\.$#',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Pdk/Hooks/PdkCheckoutPlaceOrderHooks.php',
-];
-$ignoreErrors[] = [
 	// identifier: empty.property
 	'message' => '#^Property WooCommerce\\:\\:\\$cart \\(WC_Cart\\) in empty\\(\\) is not falsy\\.$#',
 	'count' => 1,

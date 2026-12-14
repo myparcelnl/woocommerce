@@ -17,6 +17,7 @@ use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentParametersCarrierName;
 use MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentResponsesDeliveryOptionsPackageTypeV2;
 use MyParcelNL\WooCommerce\Contract\WpFilterServiceInterface;
 use MyParcelNL\WooCommerce\Tests\Uses\UsesMockWcPdkInstance;
+use TypeError;
 use WC_Order;
 use WP_REST_Request;
 use function MyParcelNL\Pdk\Tests\mockPdkProperties;
@@ -170,10 +171,10 @@ it('saves delivery options when the checkout body contains escaped characters', 
 /**
  * Creates the request of the blocks checkout, which carries the delivery options in its raw body.
  *
- * @param  null|array $deliveryOptions Null for a checkout that sends no delivery options.
- * @param  string     $method          POST places the order, PUT and PATCH update the checkout.
+ * @param  mixed  $deliveryOptions Null for a checkout that sends no delivery options.
+ * @param  string $method          POST places the order, PUT and PATCH update the checkout.
  */
-function createBlocksCheckoutRequest(?array $deliveryOptions, string $method = 'POST'): WP_REST_Request
+function createBlocksCheckoutRequest($deliveryOptions, string $method = 'POST'): WP_REST_Request
 {
     $namespace = PdkBootstrapper::PLUGIN_NAMESPACE;
     $request   = new WP_REST_Request($method);
@@ -386,6 +387,50 @@ it('does not apply the place order filter when the blocks checkout updates an or
         ->toBe(DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME);
 })->with(['PUT', 'PATCH']);
 
+it('logs an error and does not stop the checkout when a place order filter throws', function (callable $placeOrder) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(12)
+        ->make();
+
+    // A TypeError is an Error, not an Exception: PHP throws it when a callback breaks its own type declarations.
+    add_filter('mpwc_checkout_place_order_delivery_options', function () {
+        throw new TypeError('Return value must be of the type array, null returned');
+    });
+
+    $placeOrder($wcOrder, [
+        'carrier'     => ShipmentParametersCarrierName::POSTNL,
+        'packageType' => DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME,
+    ]);
+
+    $log = Arr::last(Logger::getLogs());
+
+    expect($log['level'])
+        ->toBe('error')
+        ->and($log['message'])
+        ->toBe('[PDK]: Error saving pdk order data during checkout.')
+        ->and($log['context']['exception'])
+        ->toBeInstanceOf(TypeError::class);
+})->with('checkouts');
+
+it('logs an error and does not stop the checkout when the checkout sends delivery options that are not an array', function (
+    callable $placeOrder
+) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(13)
+        ->make();
+
+    $placeOrder($wcOrder, 'not an array');
+
+    $log = Arr::last(Logger::getLogs());
+
+    expect($log['level'])
+        ->toBe('error')
+        ->and($log['message'])
+        ->toBe('[PDK]: Error saving pdk order data during checkout.')
+        ->and($log['context']['exception'])
+        ->toBeInstanceOf(TypeError::class);
+})->with('checkouts');
+
 it('does not apply the place order filter when it reads an order', function () {
     $wcOrder = wpFactory(WC_Order::class)
         ->withId(6)
@@ -406,7 +451,7 @@ it('does not apply the place order filter when it reads an order', function () {
 
 dataset('checkouts', [
     'classic checkout' => function () {
-        return function (WC_Order $wcOrder, ?array $deliveryOptions): void {
+        return function (WC_Order $wcOrder, $deliveryOptions): void {
             if (null !== $deliveryOptions) {
                 $_POST[Pdk::get('checkoutHiddenInputName')] = json_encode($deliveryOptions);
             }
@@ -415,7 +460,7 @@ dataset('checkouts', [
         };
     },
     'blocks checkout'  => function () {
-        return function (WC_Order $wcOrder, ?array $deliveryOptions): void {
+        return function (WC_Order $wcOrder, $deliveryOptions): void {
             Pdk::get(PdkCheckoutPlaceOrderHooks::class)
                 ->saveBlocksDeliveryOptions($wcOrder, createBlocksCheckoutRequest($deliveryOptions));
         };

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyParcelNL\WooCommerce\Pdk\Hooks;
 
-use Exception;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface;
 use MyParcelNL\Pdk\Base\PdkBootstrapper;
 use MyParcelNL\Pdk\Facade\Logger;
@@ -12,6 +11,7 @@ use MyParcelNL\Pdk\Facade\Pdk;
 use MyParcelNL\Pdk\Shipment\Model\DeliveryOptions;
 use MyParcelNL\WooCommerce\Facade\Filter;
 use MyParcelNL\WooCommerce\Hooks\Contract\WordPressHooksInterface;
+use Throwable;
 use WC_Order;
 
 /**
@@ -81,7 +81,7 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
             $pdkOrder->deliveryOptions = $deliveryOptions;
 
             $this->repository->update($pdkOrder);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             Logger::error(
                 'Error saving pdk order data during checkout.',
                 [
@@ -125,7 +125,7 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
             $pdkOrder->deliveryOptions = $deliveryOptions;
 
             $this->repository->update($pdkOrder);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             Logger::error(
                 'Error saving pdk order data during checkout.',
                 [
