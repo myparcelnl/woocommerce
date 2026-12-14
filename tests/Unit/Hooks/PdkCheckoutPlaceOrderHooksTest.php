@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 namespace MyParcelNL\WooCommerce\Pdk\Hooks;
 
+use MyParcelNL\Pdk\App\Order\Collection\PdkOrderCollection;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface;
 use MyParcelNL\Pdk\Base\PdkBootstrapper;
 use MyParcelNL\Pdk\Base\Support\Arr;
@@ -448,6 +449,42 @@ it('does not apply the place order filter when it reads an order', function () {
 
     expect($calls)->toBe(0);
 });
+
+it('keeps a package type that the admin changes after an order is placed', function (callable $placeOrder) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(14)
+        ->make();
+    $repository = Pdk::get(PdkOrderRepositoryInterface::class);
+
+    setMailboxWithPlaceOrderFilter();
+
+    $placeOrder($wcOrder, [
+        'carrier'     => ShipmentParametersCarrierName::POSTNL,
+        'packageType' => DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME,
+    ]);
+
+    // The order admin saves a change through the update of the repository.
+    $pdkOrder                               = $repository->get($wcOrder->get_id());
+    $placedPackageType                      = $pdkOrder->deliveryOptions->packageType;
+    $pdkOrder->deliveryOptions->packageType = ShipmentResponsesDeliveryOptionsPackageTypeV2::DIGITAL_STAMP;
+
+    $repository->updateMany(new PdkOrderCollection([$pdkOrder]));
+
+    // The mock add_filter() drops a callback after one call, so register the filter again before the read.
+    setMailboxWithPlaceOrderFilter();
+    countPlaceOrderFilterCalls($calls);
+
+    $deliveryOptions = $repository
+        ->get($wcOrder->get_id())
+        ->getDeliveryOptions();
+
+    expect($placedPackageType)
+        ->toBe(ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX)
+        ->and($deliveryOptions->packageType)
+        ->toBe(ShipmentResponsesDeliveryOptionsPackageTypeV2::DIGITAL_STAMP)
+        ->and($calls)
+        ->toBe(0);
+})->with('checkouts');
 
 dataset('checkouts', [
     'classic checkout' => function () {
