@@ -157,7 +157,7 @@ it('saves product data correctly', function (array $postData, array $productSett
     ],
 ]);
 
-it('strips tags from the posted product settings', function () {
+it('strips tags from the posted product settings and keeps other characters as typed', function () {
     /** @var PdkProductRepositoryInterface $productRepository */
     $productRepository = Pdk::get(PdkProductRepositoryInterface::class);
     /** @var \MyParcelNL\WooCommerce\Pdk\Hooks\PdkProductSettingsHooks $hooks */
@@ -167,7 +167,7 @@ it('strips tags from the posted product settings', function () {
         ->withId(7001)
         ->make();
 
-    $_POST = ['pest-customsCode' => '<b>1234</b>', 'newtag' => []];
+    $_POST = ['pest-externalProductReference' => '<b>24" x REF%20A</b>', 'newtag' => []];
 
     try {
         $hooks->handleSaveProduct(7001);
@@ -175,5 +175,5 @@ it('strips tags from the posted product settings', function () {
         $_POST = [];
     }
 
-    expect($productRepository->getProduct(7001)->settings->customsCode)->toBe('1234');
+    expect($productRepository->getProduct(7001)->settings->externalProductReference)->toBe('24" x REF%20A');
 });

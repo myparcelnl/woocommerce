@@ -97,7 +97,6 @@ jobs:
           IMAGE: ${{ steps.setup.outputs.image }}
         #language=bash
         run: |
-          # The composer-pest action passes --no-interaction, which Pest 4 does not know.
           docker run \
             --user "$(id -u):$(id -g)" \
             --volume "$PWD:/app" \
