@@ -39,7 +39,7 @@ jobs:
           private-key: ${{ secrets.MYPARCEL_APP_PRIVATE_KEY }}
           ref: ${{ github.event.client_payload.ref || github.ref }}
           pr-number: ${{ github.event.client_payload.number || github.event.pull_request.number }}
-          php-version: ${{ vars.PHP_VERSION }}
+          php-version: '8.3'
           php-scoper-version: ${{ vars.PHP_SCOPER_VERSION }}
           source-files: |
             src/**/*

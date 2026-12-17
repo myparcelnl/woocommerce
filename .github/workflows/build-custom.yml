@@ -25,7 +25,7 @@ jobs:
       - uses: myparcelnl/actions/pdk-custom-build@v6
         id: prepare
         with:
-          php-version: ${{ vars.PHP_VERSION }}
+          php-version: '8.3'
           php-scoper-version: ${{ vars.PHP_SCOPER_VERSION }}
           js-pdk-ref: ${{ inputs.js-pdk-ref }}
           php-pdk-ref: ${{ inputs.php-pdk-ref }}

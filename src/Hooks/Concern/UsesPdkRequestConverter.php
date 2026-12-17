@@ -19,15 +19,15 @@ trait UsesPdkRequestConverter
     protected function convertRequest(WP_REST_Request $wpRestRequest): Request
     {
         $request = Request::create(
-            $wpRestRequest->get_route(),
-            $wpRestRequest->get_method(),
-            $wpRestRequest->get_params(),
-            $_COOKIE,
-            $wpRestRequest->get_file_params(),
-            $_SERVER,
-            $wpRestRequest->get_body()
+            uri: $wpRestRequest->get_route(),
+            method: $wpRestRequest->get_method(),
+            cookies: $_COOKIE,
+            files: $wpRestRequest->get_file_params(),
+            server: $_SERVER,
+            content: $wpRestRequest->get_body()
         );
 
+        $request->query->replace($wpRestRequest->get_query_params());
         $request->setMethod($wpRestRequest->get_method());
         $request->headers->replace($wpRestRequest->get_headers());
 

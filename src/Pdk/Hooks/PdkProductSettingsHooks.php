@@ -47,7 +47,7 @@ final class PdkProductSettingsHooks implements WordPressHooksInterface
      */
     public function handleSaveProduct(int $productId): void
     {
-        $postData = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+        $postData = array_map('sanitize_text_field', filter_input_array(INPUT_POST) ?: []);
 
         try {
             $this->savePdkProduct($postData, $productId);

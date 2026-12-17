@@ -43,7 +43,8 @@ it('returns the negotiated and supported versions in accept and content-type hea
     /** @var \MyParcelNL\WooCommerce\Pdk\Hooks\PdkEndpointHooks $hookClass */
     $hookClass = Pdk::get(PdkEndpointHooks::class);
 
-    $request = new WP_REST_Request('GET', '/myparcelcom/delivery-options?orderId=123');
+    $request = new WP_REST_Request('GET', '/myparcelcom/delivery-options');
+    $request->set_query_params(['orderId' => '123']);
 
     $result = $hookClass->processDeliveryOptionsRequest($request);
 

@@ -16,7 +16,6 @@ use WC_Customer;
 use WC_Order;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\WooCommerce\Tests\wpFactory;
-use function Spatie\Snapshots\assertMatchesSnapshot;
 
 usesShared(new UsesMockWcPdkInstance());
 
@@ -298,25 +297,25 @@ it('creates address from WC_Order', function (string $addressType, array $addres
         ->with(array_merge($address, ['id' => 1233, 'meta' => $meta]))
         ->make();
 
-    assertMatchesSnapshot($adapter->fromWcOrder($order, $addressType));
+    expect($adapter->fromWcOrder($order, $addressType))->toMatchSnapshot();
 })->with('addresses');
 
-it('creates address from WC_Customer', function (string $addressType, array $address) {
+it('creates address from WC_Customer', function (string $addressType, array $address, array $meta) {
     /** @var WcAddressAdapter $adapter */
     $adapter = Pdk::get(WcAddressAdapter::class);
 
     $customer = new WC_Customer($address);
 
-    assertMatchesSnapshot($adapter->fromWcCustomer($customer, $addressType));
+    expect($adapter->fromWcCustomer($customer, $addressType))->toMatchSnapshot();
 })->with('addresses');
 
-it('creates address from WC_Cart', function (string $addressType, array $address) {
+it('creates address from WC_Cart', function (string $addressType, array $address, array $meta) {
     /** @var WcAddressAdapter $adapter */
     $adapter = Pdk::get(WcAddressAdapter::class);
 
     $cart = new WC_Cart(['customer' => new WC_Customer($address)]);
 
-    assertMatchesSnapshot($adapter->fromWcCart($cart, $addressType));
+    expect($adapter->fromWcCart($cart, $addressType))->toMatchSnapshot();
 })->with('addresses');
 
 it('passes the cart company through to the pdk cart as isBusiness, without storing the company', function (
@@ -656,33 +655,29 @@ it('uses the unfiltered fields when the wcAddressFields filter does not return a
             'context' => ['type' => 'boolean'],
         ]);
 })->with([
-    'order' => function () {
-        return function (WcAddressAdapter $adapter, string $addressType): array {
-            $order = wpFactory(WC_Order::class)
-                ->fromScratch()
-                ->with(addressTypeFields($addressType, [
-                    'address_1' => 'Antareslaan 31',
-                    'city'      => 'Hoofddorp',
-                    'country'   => 'NL',
-                    'postcode'  => '2132JE',
-                ]))
-                ->make();
+    'order' => function (WcAddressAdapter $adapter, string $addressType): array {
+        $order = wpFactory(WC_Order::class)
+            ->fromScratch()
+            ->with(addressTypeFields($addressType, [
+                'address_1' => 'Antareslaan 31',
+                'city'      => 'Hoofddorp',
+                'country'   => 'NL',
+                'postcode'  => '2132JE',
+            ]))
+            ->make();
 
-            return $adapter->fromWcOrder($order, $addressType);
-        };
+        return $adapter->fromWcOrder($order, $addressType);
     },
-    'cart'  => function () {
-        return function (WcAddressAdapter $adapter, string $addressType): array {
-            $cart = new WC_Cart([
-                'customer' => new WC_Customer(addressTypeFields($addressType, [
-                    'address_1' => 'Antareslaan 31',
-                    'city'      => 'Hoofddorp',
-                    'country'   => 'NL',
-                    'postcode'  => '2132JE',
-                ])),
-            ]);
+    'cart'  => function (WcAddressAdapter $adapter, string $addressType): array {
+        $cart = new WC_Cart([
+            'customer' => new WC_Customer(addressTypeFields($addressType, [
+                'address_1' => 'Antareslaan 31',
+                'city'      => 'Hoofddorp',
+                'country'   => 'NL',
+                'postcode'  => '2132JE',
+            ])),
+        ]);
 
-            return $adapter->fromWcCart($cart, $addressType);
-        };
+        return $adapter->fromWcCart($cart, $addressType);
     },
 ])->with('filterAddressTypes');

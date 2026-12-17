@@ -224,6 +224,14 @@ function get_allowed_http_origins(): array
 }
 
 /**
+ * @see \sanitize_text_field()
+ */
+function sanitize_text_field($str): string
+{
+    return is_scalar($str) ? trim(strip_tags((string) $str)) : '';
+}
+
+/**
  * Mirrors WordPress, which strips slashes recursively. A no-op mock hides every bug where slashes
  * are stripped from data WordPress never slashed, such as a raw REST request body.
  *

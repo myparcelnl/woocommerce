@@ -1,11 +1,11 @@
 === MyParcel ===
 Contributors: freekkie, joerimyparcel, nabilazahaf, richardperdaan
 Tags: woocommerce, export, delivery, packages, myparcel
-Requires at least: 5.2.0
+Requires at least: 6.8
 Tested up to: 7.0
 WC tested up to: 10.3
 Stable tag: 4.24.3
-Requires PHP: 7.4
+Requires PHP: 8.3
 License: MIT
 License URI: http://www.opensource.org/licenses/mit-license.php
 

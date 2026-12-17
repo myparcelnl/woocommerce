@@ -30,7 +30,7 @@ body:
     attributes:
       label: 'WordPress version'
       description: 'Which WordPress version are you using?'
-      placeholder: '6.5.0'
+      placeholder: '6.8.0'
     validations:
       required: true
   - type: input
@@ -38,7 +38,7 @@ body:
     attributes:
       label: 'PHP version'
       description: 'Which PHP version are you using?'
-      placeholder: '8.1'
+      placeholder: '8.3'
     validations:
       required: true
 

@@ -45,7 +45,7 @@ final class PdkEndpointHooks implements WordPressHooksInterface
         // Convert WordPress request to Symfony request
         $convertedRequest = $this->convertRequest($request);
 
-        $handler = Pdk::get(EndpointRegistry::DELIVERY_OPTIONS);
+        $handler = Pdk::get(EndpointRegistry::DELIVERY_OPTIONS->value);
         /**
          * @var \Symfony\Component\HttpFoundation\JsonResponse $response
          */
