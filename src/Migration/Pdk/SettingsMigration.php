@@ -44,15 +44,9 @@ class SettingsMigration extends AbstractPdkMigration
         'dhleuroplus',
     ];
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CurrencyServiceInterface
-     */
-    private $currencyService;
+    private CurrencyServiceInterface $currencyService;
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\WeightServiceInterface
-     */
-    private $weightService;
+    private WeightServiceInterface $weightService;
 
     /**
      * @param  \MyParcelNL\Pdk\Base\Contract\CurrencyServiceInterface $currencyService

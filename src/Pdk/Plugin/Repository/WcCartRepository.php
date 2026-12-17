@@ -16,20 +16,11 @@ use WC_Cart;
 
 class WcCartRepository extends AbstractPdkCartRepository
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\Adapter\WcAddressAdapter
-     */
-    private $addressAdapter;
+    private WcAddressAdapter $addressAdapter;
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CurrencyServiceInterface
-     */
-    private $currencyService;
+    private CurrencyServiceInterface $currencyService;
 
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkProductRepositoryInterface
-     */
-    private $productRepository;
+    private PdkProductRepositoryInterface $productRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface                $storage

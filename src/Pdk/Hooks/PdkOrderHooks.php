@@ -12,15 +12,9 @@ use MyParcelNL\WooCommerce\WooCommerce\Contract\WcOrderRepositoryInterface;
 
 class PdkOrderHooks implements WordPressHooksInterface
 {
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface
-     */
-    private $pdkOrderRepository;
+    private PdkOrderRepositoryInterface $pdkOrderRepository;
 
-    /**
-     * @var \MyParcelNL\WooCommerce\WooCommerce\Contract\WcOrderRepositoryInterface
-     */
-    private $wcOrderRepository;
+    private WcOrderRepositoryInterface $wcOrderRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface $pdkOrderRepository

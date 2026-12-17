@@ -26,15 +26,9 @@ final class ProductSettingsMigration extends AbstractPdkMigration
     private const LEGACY_META_KEY_COUNTRY_VARIATION = '_myparcel_country_of_origin_variation';
     private const SECONDS_APART                     = 5;
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CronServiceInterface
-     */
-    private $cronService;
+    private CronServiceInterface $cronService;
 
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkProductRepositoryInterface
-     */
-    private $pdkProductRepository;
+    private PdkProductRepositoryInterface $pdkProductRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\Base\Contract\CronServiceInterface               $cronService

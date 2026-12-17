@@ -20,15 +20,9 @@ use MyParcelNL\WooCommerce\Migration\Pdk\OrdersMigration;
  */
 final class V4OrdersChunkMigrator
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\Migration\Pdk\OrdersMigration
-     */
-    private $ordersMigration;
+    private OrdersMigration $ordersMigration;
 
-    /**
-     * @var \MyParcelNL\WooCommerce\Migration\Migration6_5_1
-     */
-    private $carrierMigration;
+    private Migration6_5_1 $carrierMigration;
 
     /**
      * @param  \MyParcelNL\WooCommerce\Migration\Pdk\OrdersMigration $ordersMigration

@@ -52,10 +52,7 @@ class NoTrackingChunkMigrator
      */
     public const CURSOR_ORDERS = 'noTrackingMigrationOrderPage';
 
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkProductRepositoryInterface
-     */
-    private $productRepository;
+    private PdkProductRepositoryInterface $productRepository;
 
     /**
      * @var string
@@ -67,15 +64,9 @@ class NoTrackingChunkMigrator
      */
     private $productSettingsKey;
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CronServiceInterface
-     */
-    private $cronService;
+    private CronServiceInterface $cronService;
 
-    /**
-     * @var \MyParcelNL\Pdk\Settings\Contract\PdkSettingsRepositoryInterface
-     */
-    private $settingsRepository;
+    private PdkSettingsRepositoryInterface $settingsRepository;
 
     public function __construct(
         PdkProductRepositoryInterface   $productRepository,

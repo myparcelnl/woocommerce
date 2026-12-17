@@ -64,13 +64,6 @@ class WpCronService implements CronServiceInterface
                 sprintf('Could not schedule "%s": %s', $hook, $result->get_error_message())
             );
         }
-
-        // Before WordPress 5.7 the $wp_error argument does not exist, and a refused event comes back as
-        // false. The stubs describe current WordPress, where this comparison cannot be true.
-        // @phpstan-ignore identical.alwaysFalse
-        if (false === $result) {
-            throw new RuntimeException(sprintf('Could not schedule "%s".', $hook));
-        }
     }
 
     /**

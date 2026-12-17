@@ -36,11 +36,9 @@ final class CartFeesHooks implements WordPressHooksInterface, WooCommerceInitCal
 {
     private const DELIVERY_OPTIONS_SESSION_KEY = '_' . PdkBootstrapper::PLUGIN_NAMESPACE . '_delivery_options';
 
-    /** @var WcTaxService */
-    private $taxService;
+    private WcTaxService $taxService;
 
-    /** @var WcShippingClassMatrixService */
-    private $shippingClassMatrixService;
+    private WcShippingClassMatrixService $shippingClassMatrixService;
 
     public function __construct(WcTaxService $taxService, WcShippingClassMatrixService $shippingClassMatrixService)
     {
@@ -233,7 +231,7 @@ final class CartFeesHooks implements WordPressHooksInterface, WooCommerceInitCal
         foreach ($chosenMethods as $method) {
             $method = (string) $method;
 
-            if (strpos($method, 'local_pickup') !== 0 && strpos($method, 'pickup_location') !== 0) {
+            if (! str_starts_with($method, 'local_pickup') && ! str_starts_with($method, 'pickup_location')) {
                 return false;
             }
         }

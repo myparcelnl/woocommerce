@@ -20,10 +20,7 @@ use WC_Product;
 
 final class CheckoutScriptHooks implements WordPressHooksInterface
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\Service\WpScriptService
-     */
-    private $service;
+    private WpScriptService $service;
 
     /**
      * @param  \MyParcelNL\WooCommerce\Service\WpScriptService $service

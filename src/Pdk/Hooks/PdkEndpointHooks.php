@@ -119,7 +119,7 @@ final class PdkEndpointHooks implements WordPressHooksInterface
 
         $rest_prefix = trailingslashit(rest_get_url_prefix());
 
-        if (false !== strpos($_SERVER['REQUEST_URI'], $rest_prefix . PdkBootstrapper::PLUGIN_NAMESPACE)) {
+        if (str_contains($_SERVER['REQUEST_URI'], $rest_prefix . PdkBootstrapper::PLUGIN_NAMESPACE)) {
             return true;
         }
 

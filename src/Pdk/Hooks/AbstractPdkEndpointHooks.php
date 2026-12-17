@@ -13,10 +13,7 @@ abstract class AbstractPdkEndpointHooks implements WordPressHooksInterface
 {
     use UsesPdkRequestConverter;
 
-    /**
-     * @var \MyParcelNL\Pdk\App\Api\PdkEndpoint
-     */
-    private $endpoint;
+    private PdkEndpoint $endpoint;
 
     /**
      * @param  \MyParcelNL\Pdk\App\Api\PdkEndpoint $endpoint

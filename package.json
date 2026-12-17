@@ -69,7 +69,7 @@
     "@types/wordpress__data": "*",
     "@vitest/coverage-v8": "^4.1.11",
     "@vue/tsconfig": "^0.9.1",
-    "@wordpress/data": "wp-6.0",
+    "@wordpress/data": "wp-6.8",
     "array.prototype.flatmap": "^1.3.1",
     "eslint": "^8.34.0",
     "eslint-plugin-react": "^7.0.0",
