@@ -39,7 +39,7 @@ final class MockWpMeta implements StaticMockInterface
      *
      * @return array|\ArrayAccess|mixed|string
      */
-    public static function get($postId, string $key = null, $default = null)
+    public static function get($postId, ?string $key = null, $default = null)
     {
         $data = Arr::get(self::$meta, implode('.', array_filter([$postId, $key])), $default);
 

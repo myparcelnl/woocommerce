@@ -24,25 +24,13 @@ use WP_Post;
 
 class PdkOrderRepository extends AbstractPdkOrderRepository
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\Adapter\WcAddressAdapter
-     */
-    private $addressAdapter;
+    private WcAddressAdapter $addressAdapter;
 
-    /**
-     * @var LegacyDeliveryOptionsAdapter
-     */
-    private $legacyDeliveryOptionsAdapter;
+    private LegacyDeliveryOptionsAdapter $legacyDeliveryOptionsAdapter;
 
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkProductRepositoryInterface
-     */
-    private $pdkProductRepository;
+    private PdkProductRepositoryInterface $pdkProductRepository;
 
-    /**
-     * @var \MyParcelNL\WooCommerce\WooCommerce\Contract\WcOrderRepositoryInterface
-     */
-    private $wcOrderRepository;
+    private WcOrderRepositoryInterface $wcOrderRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface                       $storage

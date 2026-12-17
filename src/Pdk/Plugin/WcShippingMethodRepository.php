@@ -16,10 +16,7 @@ use WP_Term;
 
 class WcShippingMethodRepository implements PdkShippingMethodRepositoryInterface
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\WooCommerce\Contract\WcShippingRepositoryInterface
-     */
-    private $wcShippingRepository;
+    private WcShippingRepositoryInterface $wcShippingRepository;
 
     public function __construct(WcShippingRepositoryInterface $wcShippingRepository)
     {

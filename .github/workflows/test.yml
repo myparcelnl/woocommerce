@@ -55,8 +55,16 @@ jobs:
           flags: frontend
           files: junit/**/*.xml
 
-  test-backend:
+  test-backend-php:
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version:
+          - '8.3'
+          - '8.4'
+          - '8.5'
+          - '8.6'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -69,25 +77,34 @@ jobs:
           path: |
             clover.xml
             junit.xml
-          key: test-backend-${{ hashFiles('**/composer.json', '**/composer.lock', 'src/**/*', 'tests/**/*') }}
+          key: test-backend-php${{ matrix.php-version }}-${{ hashFiles('**/composer.json', '**/composer.lock', 'phpunit.xml', 'config/**/*', 'src/**/*', 'tests/**/*') }}
 
       - uses: myparcelnl/actions/pdk-setup@v6
         if: steps.cache.outputs.cache-hit != 'true'
         id: setup
         with:
-          php-version: ${{ vars.PHP_VERSION }}
+          php-version: ${{ matrix.php-version }}
 
       - uses: myparcelnl/actions/pdk-builder@v6
         if: steps.cache.outputs.cache-hit != 'true'
         with:
           command: 'translations'
 
-      - uses: myparcelnl/actions/composer-pest@v6
+      - name: 'Run Pest'
         if: steps.cache.outputs.cache-hit != 'true'
-        with:
-          image: ${{ steps.setup.outputs.image }}
-          pest-args: |
-            --log-junit=junit.xml
+        shell: bash
+        env:
+          IMAGE: ${{ steps.setup.outputs.image }}
+        #language=bash
+        run: |
+          docker run \
+            --user "$(id -u):$(id -g)" \
+            --volume "$PWD:/app" \
+            "$IMAGE" \
+            php -dpcov.enabled=1 vendor/bin/pest \
+              --colors=always \
+              --coverage-clover=clover.xml \
+              --log-junit=junit.xml
 
       - name: 'Fix coverage file'
         if: always() && steps.cache.outputs.cache-hit != 'true'
@@ -98,7 +115,7 @@ jobs:
           sed -i 's/\/app\///g' clover.xml
 
       - uses: myparcelnl/actions/codecov-coverage@v6
-        if: always()
+        if: always() && matrix.php-version == '8.3'
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           name: backend
@@ -106,9 +123,21 @@ jobs:
           files: clover.xml
 
       - uses: myparcelnl/actions/codecov-test-results@v6
-        if: always()
+        if: always() && matrix.php-version == '8.3'
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           name: backend
           flags: backend
           files: junit.xml
+
+  # The branch rules require a check with this name. A matrix job reports one check per PHP version instead.
+  test-backend:
+    if: always()
+    needs:
+      - test-backend-php
+    runs-on: ubuntu-22.04
+    steps:
+      - name: 'Check the result of all PHP versions'
+        if: needs.test-backend-php.result != 'success'
+        shell: bash
+        run: exit 1

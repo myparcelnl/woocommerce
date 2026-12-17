@@ -31,7 +31,7 @@ jobs:
         if: steps.phpstan-cache.outputs.cache-hit != 'true'
         id: setup
         with:
-          php-version: ${{ vars.PHP_VERSION }}
+          php-version: '8.3'
 
       - name: 'Run PHPStan analysis'
         if: steps.phpstan-cache.outputs.cache-hit != 'true'

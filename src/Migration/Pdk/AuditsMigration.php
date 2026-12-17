@@ -8,10 +8,7 @@ use MyParcelNL\WooCommerce\Database\Contract\WpDatabaseServiceInterface;
 
 final class AuditsMigration extends AbstractPdkMigration
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\Database\Contract\WpDatabaseServiceInterface
-     */
-    private $databaseService;
+    private WpDatabaseServiceInterface $databaseService;
 
     public function __construct(WpDatabaseServiceInterface $databaseService)
     {

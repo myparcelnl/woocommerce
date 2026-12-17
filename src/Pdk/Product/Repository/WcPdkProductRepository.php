@@ -16,10 +16,7 @@ use WC_Product_Variation;
 
 class WcPdkProductRepository extends AbstractPdkPdkProductRepository
 {
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\WeightServiceInterface
-     */
-    protected $weightService;
+    protected WeightServiceInterface $weightService;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface    $storage

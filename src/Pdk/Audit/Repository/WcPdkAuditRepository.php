@@ -19,10 +19,7 @@ use MyParcelNL\WooCommerce\Database\Contract\WpDatabaseServiceInterface;
  */
 class WcPdkAuditRepository extends Repository implements PdkAuditRepositoryInterface
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\Database\Contract\WpDatabaseServiceInterface
-     */
-    private $wpDatabaseService;
+    private WpDatabaseServiceInterface $wpDatabaseService;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface                    $storage

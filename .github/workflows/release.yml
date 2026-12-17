@@ -30,7 +30,7 @@ jobs:
         with:
           app-id: ${{ secrets.MYPARCEL_APP_ID }}
           private-key: ${{ secrets.MYPARCEL_APP_PRIVATE_KEY }}
-          php-version: ${{ vars.PHP_VERSION }}
+          php-version: '8.3'
           php-scoper-version: ${{ vars.PHP_SCOPER_VERSION }}
           source-files: |
             src/**/*

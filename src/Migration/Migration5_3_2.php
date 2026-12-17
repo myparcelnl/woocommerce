@@ -10,20 +10,11 @@ use MyParcelNL\WooCommerce\Database\Contract\WpDatabaseServiceInterface;
 
 final class Migration5_3_2 extends AbstractMigration
 {
-    /**
-     * @var \MyParcelNL\Pdk\Audit\Service\AuditService
-     */
-    private $auditService;
+    private AuditService $auditService;
 
-    /**
-     * @var \MyParcelNL\WooCommerce\Database\Contract\WpDatabaseServiceInterface
-     */
-    private $databaseService;
+    private WpDatabaseServiceInterface $databaseService;
 
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface
-     */
-    private $pdkOrderRepository;
+    private PdkOrderRepositoryInterface $pdkOrderRepository;
 
     public function __construct(
         WpDatabaseServiceInterface  $databaseService,
