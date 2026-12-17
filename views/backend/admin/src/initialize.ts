@@ -167,6 +167,7 @@ export const initialize = (): void => {
       textCenter: 'mypa-text-center',
       textColorError: 'mypa-text-red-500',
       textColorSuccess: 'mypa-text-green-500',
+      visuallyHidden: 'mypa-sr-only',
       whitespaceNoWrap: 'mypa-whitespace-nowrap',
     },
 
