@@ -388,6 +388,30 @@ it('does not apply the place order filter when the blocks checkout updates an or
         ->toBe(DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME);
 })->with(['PUT', 'PATCH']);
 
+it('applies the place order filter to delivery options that an update of the blocks checkout sends', function (
+    string $method
+) {
+    $wcOrder = wpFactory(WC_Order::class)
+        ->withId(15)
+        ->make();
+
+    setMailboxWithPlaceOrderFilter();
+
+    Pdk::get(PdkCheckoutPlaceOrderHooks::class)
+        ->saveBlocksDeliveryOptions(
+            $wcOrder,
+            createBlocksCheckoutRequest([
+                'carrier'     => ShipmentParametersCarrierName::POSTNL,
+                'packageType' => DeliveryOptions::DEFAULT_PACKAGE_TYPE_NAME,
+            ], $method)
+        );
+
+    $pdkOrder = Pdk::get(PdkOrderRepositoryInterface::class)->get($wcOrder->get_id());
+
+    expect($pdkOrder->getDeliveryOptions()->packageType)
+        ->toBe(ShipmentResponsesDeliveryOptionsPackageTypeV2::MAILBOX);
+})->with(['PUT', 'PATCH']);
+
 it('logs an error and does not stop the checkout when a place order filter throws', function (callable $placeOrder) {
     $wcOrder = wpFactory(WC_Order::class)
         ->withId(12)

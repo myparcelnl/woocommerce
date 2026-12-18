@@ -51,11 +51,6 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
         $namespace = PdkBootstrapper::PLUGIN_NAMESPACE;
 
         try {
-            // The Store API also fires this hook for a PUT or PATCH of the checkout, which carries no delivery options.
-            if ('POST' !== $request->get_method()) {
-                return;
-            }
-
             $body = $request->get_body();
 
             if (! is_string($body) || '' === $body) {
@@ -68,6 +63,13 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
             $deliveryOptionsData = is_array($postData)
                 ? ($postData['extensions']["$namespace-delivery-options"] ?? null)
                 : null;
+
+            // The Store API also fires this hook for a PUT or PATCH of the checkout. Without delivery options,
+            // only a POST has something to save: it places the order, and the filter can then set them.
+            if (empty($deliveryOptionsData) && 'POST' !== $request->get_method()) {
+                return;
+            }
+
             $deliveryOptionsData = $this->filterDeliveryOptions($deliveryOptionsData, $wcOrder);
 
             if (empty($deliveryOptionsData)) {
