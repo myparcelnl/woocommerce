@@ -77,7 +77,7 @@ jobs:
           path: |
             clover.xml
             junit.xml
-          key: test-backend-php${{ matrix.php-version }}-${{ hashFiles('**/composer.json', '**/composer.lock', 'phpunit.xml', 'config/**/*', 'src/**/*', 'tests/**/*') }}
+          key: test-backend-php${{ matrix.php-version }}-${{ hashFiles('**/composer.json', '**/composer.lock', '**/*.php', 'tests/**/*', 'phpunit.xml') }}
 
       - uses: myparcelnl/actions/pdk-setup@v6
         if: steps.cache.outputs.cache-hit != 'true'
