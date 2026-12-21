@@ -293,13 +293,13 @@ importers:
     dependencies:
       '@myparcel-dev/pdk-admin':
         specifier: ^2.4.2
-        version: 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+        version: 2.4.3(@types/lodash-es@4.17.12)(typescript@5.9.3)
       '@myparcel-dev/pdk-admin-preset-dashicons':
         specifier: ^2.4.2
-        version: 2.4.2(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)
+        version: 2.4.3(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)
       '@myparcel-dev/pdk-admin-preset-default':
         specifier: ^2.4.2
-        version: 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+        version: 2.4.3(@types/lodash-es@4.17.12)(typescript@5.9.3)
       '@myparcel-dev/ts-utils':
         specifier: ^1.15.0
         version: 1.15.3
@@ -309,7 +309,7 @@ importers:
     devDependencies:
       '@myparcel-dev/pdk-admin-component-tests':
         specifier: ^2.4.2
-        version: 2.4.2(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))
+        version: 2.4.3(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))
       '@myparcel-woocommerce/vite-config':
         specifier: workspace:*
         version: link:../../vite-config
@@ -2021,22 +2021,22 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
-  '@myparcel-dev/pdk-admin-component-tests@2.4.2':
-    resolution: {integrity: sha512-DCEltKMclrutXbxc4HGJFGHkTEZM3tHXy+nam4mJJESaPQG7GZ7FBue3lE1B78FUhlg/ksXAIiEeM4QfRX2KBw==}
+  '@myparcel-dev/pdk-admin-component-tests@2.4.3':
+    resolution: {integrity: sha512-kPy0jJI69wbQp/rGLh37Y6KIfyer5eMxI1XMbj+Ha4wLNz0PSRr7fncKH7JMPMU446qVIWCIf2UyVVfuh6xcwg==}
     engines: {node: '>=20'}
     peerDependencies:
       vue: 3.4.31
 
-  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.2':
-    resolution: {integrity: sha512-SCBXdesJaqacKvozebLTxOdnOSSNQFIZt1nKaqTxKtwOfQ9J5JqysbS9HDmUlCfVx+xykNL7hs5wElfE2joQVg==}
+  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.3':
+    resolution: {integrity: sha512-0wLfldFad5E/aL1w8n0FX2+jJoR8GcrNXw7bgoczos+K/dn0scjeymKWskFd+n41x6bX+0pWpAulmvZWC3Cugg==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-admin-preset-default@2.4.2':
-    resolution: {integrity: sha512-5PzivlbODHfQf2VpL1df/98ARkIJP6z3nEPWT8z9dJr5T/QsvCVRvtQ/VQqiGuS6+fAQnA0fcINXJly16NBzzA==}
+  '@myparcel-dev/pdk-admin-preset-default@2.4.3':
+    resolution: {integrity: sha512-NcexpB7mcsrRXyw/cEuYq/Fc5AwI+xvUHNX4wPbJjDwW03xHBrveeXH2OFMecD7rvk4zzGmdmrSIeF1AJ4lY0Q==}
     engines: {node: '>=20'}
 
-  '@myparcel-dev/pdk-admin@2.4.2':
-    resolution: {integrity: sha512-dJWUsv1Zw9GaA/sbSRCjrzJkeAd85pCwEuhrDPLqiT5Opbq3lKOyfuWwvC627apF3B0BGOHn3BfuZe7XaZylPw==}
+  '@myparcel-dev/pdk-admin@2.4.3':
+    resolution: {integrity: sha512-Cr/8GCdduT6flfTw4AjyaMjplcfg6TgFipwk+rRtlMqrQY0G9lZGDjh0g17K904ukuVykegKBk9rzVZ2dtUIYQ==}
     engines: {node: '>=20'}
 
   '@myparcel-dev/pdk-app-builder@4.1.6':
@@ -7862,6 +7862,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -12959,9 +12960,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@myparcel-dev/pdk-admin-component-tests@2.4.2(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))':
+  '@myparcel-dev/pdk-admin-component-tests@2.4.3(@opentelemetry/api@1.9.1)(@types/lodash-es@4.17.12)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(@vue/compiler-dom@3.5.43)(@vue/server-renderer@3.5.43)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)(vite@8.3.4(@types/node@20.19.43)(jiti@2.6.1)(sass@1.105.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.4.31(typescript@5.9.3))':
     dependencies:
-      '@myparcel-dev/pdk-admin': 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/pdk-admin': 2.4.3(@types/lodash-es@4.17.12)(typescript@5.9.3)
       '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
       '@myparcel-dev/vue-form-builder': 1.0.0-beta.42.6(vue@3.4.31(typescript@5.9.3))
       '@pinia/testing': 0.1.6(pinia@2.2.4(typescript@5.9.3)(vue@3.4.31(typescript@5.9.3)))(vue@3.4.31(typescript@5.9.3))
@@ -12992,9 +12993,9 @@ snapshots:
       - typescript
       - vite
 
-  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.2(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)':
+  '@myparcel-dev/pdk-admin-preset-dashicons@2.4.3(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)(typescript@5.9.3)':
     dependencies:
-      '@myparcel-dev/pdk-admin': 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/pdk-admin': 2.4.3(@types/lodash-es@4.17.12)(typescript@5.9.3)
       lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.18.1)(lodash@4.18.1)
       vue: 3.4.31(typescript@5.9.3)
     transitivePeerDependencies:
@@ -13004,10 +13005,10 @@ snapshots:
       - lodash-es
       - typescript
 
-  '@myparcel-dev/pdk-admin-preset-default@2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)':
+  '@myparcel-dev/pdk-admin-preset-default@2.4.3(@types/lodash-es@4.17.12)(typescript@5.9.3)':
     dependencies:
       '@myparcel-dev/constants': 2.10.0
-      '@myparcel-dev/pdk-admin': 2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)
+      '@myparcel-dev/pdk-admin': 2.4.3(@types/lodash-es@4.17.12)(typescript@5.9.3)
       '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
       '@myparcel-dev/ts-utils': 1.15.3
       '@vuepic/vue-datepicker': 11.0.2(vue@3.4.31(typescript@5.9.3))
@@ -13018,7 +13019,7 @@ snapshots:
       - '@vue/composition-api'
       - typescript
 
-  '@myparcel-dev/pdk-admin@2.4.2(@types/lodash-es@4.17.12)(typescript@5.9.3)':
+  '@myparcel-dev/pdk-admin@2.4.3(@types/lodash-es@4.17.12)(typescript@5.9.3)':
     dependencies:
       '@myparcel-dev/constants': 2.10.0
       '@myparcel-dev/pdk-common': 2.3.2(typescript@5.9.3)
