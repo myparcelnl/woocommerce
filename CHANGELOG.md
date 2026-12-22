@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.14.2](https://github.com/myparcelnl/woocommerce/compare/v6.14.1...v6.14.2) (2026-12-22)
+
+### :bug: Bug Fixes
+
+* **admin:** fix a heavy order with several labels changing to a letter ([#2090](https://github.com/myparcelnl/woocommerce/issues/2090)) ([6488063](https://github.com/myparcelnl/woocommerce/commit/648806340c33fee1a36f591540391b67f04aedd1))
+* **admin:** fix screen readers skipping part of the pickup address ([#2084](https://github.com/myparcelnl/woocommerce/issues/2084)) ([3dc647c](https://github.com/myparcelnl/woocommerce/commit/3dc647c215ee4f7742c89d5e5cb571b6524ffe58))
+* **checkout:** fix a mailbox package offered for more items than fit ([#2087](https://github.com/myparcelnl/woocommerce/issues/2087)) ([1732397](https://github.com/myparcelnl/woocommerce/commit/1732397dedd14dd4006eb9ba0a4db2a1ec5e60f9))
+
 ## [6.14.1](https://github.com/myparcelnl/woocommerce/compare/v6.14.0...v6.14.1) (2026-12-15)
 
 ## [6.14.0](https://github.com/myparcelnl/woocommerce/compare/v6.13.4...v6.14.0) (2026-12-08)
