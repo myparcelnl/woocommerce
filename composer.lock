@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ebb338f520bb15f3420e4504d5f5ccc9",
+    "content-hash": "8f3302283cf1272a51f28cd4b304357d",
     "packages": [
         {
             "name": "fruitcake/php-cors",
@@ -79,22 +79,22 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.18.0",
+            "version": "7.19.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0"
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
-                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.7",
+                "guzzlehttp/psr7": "^2.13.8",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -187,7 +187,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.18.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
             },
             "funding": [
                 {
@@ -203,7 +203,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T17:25:01+00:00"
+            "time": "2026-12-17T00:46:39+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -291,16 +291,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.7",
+            "version": "2.13.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb"
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/efbd6638fa19e42cefbe89ed4f3467ed473991bb",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
                 "shasum": ""
             },
             "require": {
@@ -390,7 +390,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.7"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
             },
             "funding": [
                 {
@@ -406,7 +406,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T00:13:21+00:00"
+            "time": "2026-12-15T23:17:28+00:00"
         },
         {
             "name": "laravel/serializable-closure",
@@ -471,16 +471,16 @@
         },
         {
             "name": "myparcelnl/pdk",
-            "version": "5.3.6",
+            "version": "5.3.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/myparcelnl/pdk.git",
-                "reference": "a2974421de29e7423250a6a98773d5e7384f02f4"
+                "reference": "f93481fd21ca04a379e212fe69cda47e9ca44699"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/myparcelnl/pdk/zipball/a2974421de29e7423250a6a98773d5e7384f02f4",
-                "reference": "a2974421de29e7423250a6a98773d5e7384f02f4",
+                "url": "https://api.github.com/repos/myparcelnl/pdk/zipball/f93481fd21ca04a379e212fe69cda47e9ca44699",
+                "reference": "f93481fd21ca04a379e212fe69cda47e9ca44699",
                 "shasum": ""
             },
             "require": {
@@ -528,9 +528,9 @@
             "homepage": "https://myparcel.nl",
             "support": {
                 "issues": "https://github.com/myparcelnl/pdk/issues",
-                "source": "https://github.com/myparcelnl/pdk/tree/v5.3.6"
+                "source": "https://github.com/myparcelnl/pdk/tree/v5.3.8"
             },
-            "time": "2026-12-10T16:12:48+00:00"
+            "time": "2026-12-22T09:26:06+00:00"
         },
         {
             "name": "myparcelnl/sdk",
@@ -1145,16 +1145,16 @@
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v5.4.57",
+            "version": "v5.4.59",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "fc674f5de38b72e6fc43ebcb965f53d045d398e0"
+                "reference": "91c59893e5120d1ba08bc909487112a0b95bdb7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/fc674f5de38b72e6fc43ebcb965f53d045d398e0",
-                "reference": "fc674f5de38b72e6fc43ebcb965f53d045d398e0",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/91c59893e5120d1ba08bc909487112a0b95bdb7c",
+                "reference": "91c59893e5120d1ba08bc909487112a0b95bdb7c",
                 "shasum": ""
             },
             "require": {
@@ -1201,7 +1201,7 @@
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-foundation/tree/v5.4.57"
+                "source": "https://github.com/symfony/http-foundation/tree/v5.4.59"
             },
             "funding": [
                 {
@@ -1221,7 +1221,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T17:11:07+00:00"
+            "time": "2026-12-16T06:42:41+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -4762,16 +4762,16 @@
         },
         {
             "name": "symfony/property-access",
-            "version": "v5.4.57",
+            "version": "v5.4.59",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/property-access.git",
-                "reference": "0c973ba2c5e1ce7105e6e2857e0b84c692759aaf"
+                "reference": "c1247c159fa9f6139c53eb2511287c21a82bd85f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/property-access/zipball/0c973ba2c5e1ce7105e6e2857e0b84c692759aaf",
-                "reference": "0c973ba2c5e1ce7105e6e2857e0b84c692759aaf",
+                "url": "https://api.github.com/repos/symfony/property-access/zipball/c1247c159fa9f6139c53eb2511287c21a82bd85f",
+                "reference": "c1247c159fa9f6139c53eb2511287c21a82bd85f",
                 "shasum": ""
             },
             "require": {
@@ -4823,7 +4823,7 @@
                 "reflection"
             ],
             "support": {
-                "source": "https://github.com/symfony/property-access/tree/v5.4.57"
+                "source": "https://github.com/symfony/property-access/tree/v5.4.59"
             },
             "funding": [
                 {
@@ -4843,7 +4843,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-05T21:11:59+00:00"
+            "time": "2026-12-10T09:54:41+00:00"
         },
         {
             "name": "symfony/property-info",
@@ -4942,16 +4942,16 @@
         },
         {
             "name": "symfony/serializer",
-            "version": "v5.4.58",
+            "version": "v5.4.59",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/serializer.git",
-                "reference": "3e15595fe1134dbfea582c71e44c82663d308f0b"
+                "reference": "ce74c0fa14cdf2c41da63b4bb671b05ae3d67cb9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/serializer/zipball/3e15595fe1134dbfea582c71e44c82663d308f0b",
-                "reference": "3e15595fe1134dbfea582c71e44c82663d308f0b",
+                "url": "https://api.github.com/repos/symfony/serializer/zipball/ce74c0fa14cdf2c41da63b4bb671b05ae3d67cb9",
+                "reference": "ce74c0fa14cdf2c41da63b4bb671b05ae3d67cb9",
                 "shasum": ""
             },
             "require": {
@@ -5025,7 +5025,7 @@
             "description": "Handles serializing and deserializing data structures, including object graphs, into array structures or other formats like XML and JSON.",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/serializer/tree/v5.4.58"
+                "source": "https://github.com/symfony/serializer/tree/v5.4.59"
             },
             "funding": [
                 {
@@ -5045,7 +5045,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T12:33:24+00:00"
+            "time": "2026-12-15T18:36:29+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -5132,16 +5132,16 @@
         },
         {
             "name": "symfony/string",
-            "version": "v5.4.47",
+            "version": "v5.4.59",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "136ca7d72f72b599f2631aca474a4f8e26719799"
+                "reference": "f5266c4b64a048d78ef724d5dc4be0e92ca2a89f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/136ca7d72f72b599f2631aca474a4f8e26719799",
-                "reference": "136ca7d72f72b599f2631aca474a4f8e26719799",
+                "url": "https://api.github.com/repos/symfony/string/zipball/f5266c4b64a048d78ef724d5dc4be0e92ca2a89f",
+                "reference": "f5266c4b64a048d78ef724d5dc4be0e92ca2a89f",
                 "shasum": ""
             },
             "require": {
@@ -5198,7 +5198,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v5.4.47"
+                "source": "https://github.com/symfony/string/tree/v5.4.59"
             },
             "funding": [
                 {
@@ -5210,11 +5210,15 @@
                     "type": "github"
                 },
                 {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
                     "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-11-10T20:33:58+00:00"
+            "time": "2026-12-09T10:53:55+00:00"
         },
         {
             "name": "symfony/yaml",
