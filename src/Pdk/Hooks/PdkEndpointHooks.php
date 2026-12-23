@@ -45,7 +45,7 @@ final class PdkEndpointHooks implements WordPressHooksInterface
         // Convert WordPress request to Symfony request
         $convertedRequest = $this->convertRequest($request);
 
-        $handler = Pdk::get(EndpointRegistry::DELIVERY_OPTIONS);
+        $handler = Pdk::get(EndpointRegistry::DELIVERY_OPTIONS->value);
         /**
          * @var \Symfony\Component\HttpFoundation\JsonResponse $response
          */
@@ -119,7 +119,7 @@ final class PdkEndpointHooks implements WordPressHooksInterface
 
         $rest_prefix = trailingslashit(rest_get_url_prefix());
 
-        if (false !== strpos($_SERVER['REQUEST_URI'], $rest_prefix . PdkBootstrapper::PLUGIN_NAMESPACE)) {
+        if (str_contains($_SERVER['REQUEST_URI'], $rest_prefix . PdkBootstrapper::PLUGIN_NAMESPACE)) {
             return true;
         }
 

@@ -21,15 +21,9 @@ use WC_Order;
 
 class WcOrderNoteRepository extends AbstractPdkOrderNoteRepository
 {
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface
-     */
-    private $pdkOrderRepository;
+    private PdkOrderRepositoryInterface $pdkOrderRepository;
 
-    /**
-     * @var \MyParcelNL\WooCommerce\WooCommerce\Contract\WcOrderRepositoryInterface
-     */
-    private $wcOrderRepository;
+    private WcOrderRepositoryInterface $wcOrderRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface                       $storage

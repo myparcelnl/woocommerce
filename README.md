@@ -22,6 +22,13 @@ This WooCommerce extension allows you to export your orders to the MyParcel [Bac
 - View the status of the shipment in the order details page
 - Add Track & Trace URL to the order confirmation email
 
+## Requirements
+
+| Plugin version | PHP        | WordPress     | WooCommerce     |
+| -------------- | ---------- | ------------- | --------------- |
+| 7.x            | 8.3 to 8.6 | 6.8 or higher | 5.0.0 or higher |
+| 6.x            | 7.4 to 8.5 | 5.2 or higher | 5.0.0 or higher |
+
 ## Important notice about third-party checkouts
 
 > :warning: Third-Party Checkouts Compatibility.

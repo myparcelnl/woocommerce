@@ -33,10 +33,7 @@ final class OrdersMigration extends AbstractPdkMigration
         '_myparcelbe_order_data',
     ];
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CronServiceInterface
-     */
-    private $cronService;
+    private CronServiceInterface $cronService;
 
     /**
      * @param  \MyParcelNL\Pdk\Base\Contract\CronServiceInterface $cronService

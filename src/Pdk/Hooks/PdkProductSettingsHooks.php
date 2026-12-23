@@ -47,7 +47,10 @@ final class PdkProductSettingsHooks implements WordPressHooksInterface
      */
     public function handleSaveProduct(int $productId): void
     {
-        $postData = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+        $postData = array_map(
+            static fn($value) => is_string($value) ? strip_tags($value) : $value,
+            filter_input_array(INPUT_POST) ?: []
+        );
 
         try {
             $this->savePdkProduct($postData, $productId);
@@ -118,7 +121,7 @@ final class PdkProductSettingsHooks implements WordPressHooksInterface
      *
      * @return void
      * @throws \MyParcelNL\Pdk\Base\Exception\InvalidCastException
-     * @note public for testing purposes. We can't replace $_POST in the test.
+     * @note public for testing purposes.
      */
     public function savePdkProduct(array $post, int $productId): void
     {

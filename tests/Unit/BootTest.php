@@ -19,7 +19,6 @@ use MyParcelNLWooCommerce;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use function DI\get;
-use function Spatie\Snapshots\assertMatchesJsonSnapshot;
 
 function bootPlugin() {
     if (class_exists(\MyParcelNLWooCommerce::class)) {
@@ -70,7 +69,7 @@ it('adds all hooks on plugin init', function () {
     MockWpActions::execute('init');
 
     expect(MockWpActions::get('init'))->toBe([]);
-    assertMatchesJsonSnapshot(json_encode(MockWpActions::toArray()));
+    expect(MockWpActions::toArray())->toMatchSnapshot();
 });
 
 it('throws error if the php version is too low', function () {

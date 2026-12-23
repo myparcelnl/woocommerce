@@ -12,10 +12,7 @@ use MyParcelNL\Pdk\Api\Response\ClientResponse;
 
 class Guzzle7ClientAdapter implements ClientAdapterInterface
 {
-    /**
-     * @var \GuzzleHttp\Client
-     */
-    private $client;
+    private Client $client;
 
     /**
      * @param  \GuzzleHttp\Client $client

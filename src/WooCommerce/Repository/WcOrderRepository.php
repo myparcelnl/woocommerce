@@ -34,7 +34,7 @@ final class WcOrderRepository extends Repository implements WcOrderRepositoryInt
         }
 
         return $this->retrieve((string) $id, function () use ($input, $id) {
-            if (is_a($input, WC_Order::class)) {
+            if ($input instanceof WC_Order) {
                 return $input;
             }
 

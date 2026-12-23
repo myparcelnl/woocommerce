@@ -54,7 +54,7 @@ it('gets shipping method collection', function ($input) {
     ],
     'wp terms and methods' => [
         'input' => [
-            ['id' => 1, 'name' => 'table-rate'],
+            ['id' => 1, 'slug' => 'table-rate'],
             new WC_Shipping_Method(['id' => 127, 'method_title' => 'flexible-shipping']),
         ],
     ],

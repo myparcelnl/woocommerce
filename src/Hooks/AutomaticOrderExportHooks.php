@@ -20,10 +20,7 @@ final class AutomaticOrderExportHooks implements WordPressHooksInterface
      */
     private $exportsInProgress = [];
 
-    /**
-     * @var \MyParcelNL\WooCommerce\WooCommerce\Contract\WcOrderRepositoryInterface
-     */
-    private $wcOrderRepository;
+    private WcOrderRepositoryInterface $wcOrderRepository;
 
     public function __construct(WcOrderRepositoryInterface $wcOrderRepository)
     {

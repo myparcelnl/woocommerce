@@ -3,6 +3,10 @@
          xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
+         failOnDeprecation="true"
+         failOnPhpunitDeprecation="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnPhpunitDeprecations="true"
 >
   <testsuites>
     <testsuite name="Test Suite">
@@ -11,16 +15,15 @@
   </testsuites>
 
   <extensions>
-    <extension class="\MyParcelNL\Pdk\Tests\Hook\ClearContainerCacheHook" />
+    <bootstrap class="MyParcelNL\Pdk\Tests\Hook\ClearContainerCacheHook" />
   </extensions>
 
-  <coverage processUncoveredFiles="true">
-    <report>
-      <clover outputFile="clover.xml" />
-    </report>
+  <!-- A deprecation fails the run, unless a dependency causes it by calling itself or another dependency. -->
+  <source ignoreIndirectDeprecations="true" ignoreSuppressionOfDeprecations="true">
     <include>
       <directory suffix=".php">./src</directory>
+      <directory suffix=".php">./config</directory>
       <file>./woocommerce-myparcel.php</file>
     </include>
-  </coverage>
+  </source>
 </phpunit>

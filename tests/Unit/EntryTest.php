@@ -13,12 +13,11 @@ use MyParcelNL\WooCommerce\Tests\Mock\WordPressOptions;
 use MyParcelNL\WooCommerce\Tests\Uses\UseInstantiatePlugin;
 use MyParcelNLWooCommerce;
 use function MyParcelNL\Pdk\Tests\usesShared;
-use function Spatie\Snapshots\assertMatchesJsonSnapshot;
 
 usesShared(new UseInstantiatePlugin());
 
 it('instantiates the plugin', function () {
-    assertMatchesJsonSnapshot(json_encode(MockWpActions::toArray()));
+    expect(MockWpActions::toArray())->toMatchSnapshot();
 });
 
 it('throws error if woocommerce is not enabled', function () {
@@ -63,7 +62,7 @@ it('adds necessary hooks on plugin init', function () {
     MockWpActions::execute('init');
 
     expect(MockWpActions::get('init'))->toBe([]);
-    assertMatchesJsonSnapshot(json_encode(MockWpActions::toArray()));
+    expect(MockWpActions::toArray())->toMatchSnapshot();
 });
 
 it('registers checkout blocks', function () {

@@ -18,10 +18,7 @@ use WC_Order;
  */
 final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
 {
-    /**
-     * @var PdkOrderRepositoryInterface
-     */
-    private $repository;
+    private PdkOrderRepositoryInterface $repository;
 
     /**
      * @param  PdkOrderRepositoryInterface $repository

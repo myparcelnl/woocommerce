@@ -12,10 +12,7 @@ use MyParcelNL\WooCommerce\Service\WpScriptService;
 
 final class PdkCoreHooks implements WordPressHooksInterface
 {
-    /**
-     * @var \MyParcelNL\WooCommerce\Service\WpScriptService
-     */
-    private $service;
+    private WpScriptService $service;
 
     /**
      * @param  \MyParcelNL\WooCommerce\Service\WpScriptService $service
@@ -69,20 +66,21 @@ final class PdkCoreHooks implements WordPressHooksInterface
 
         $this->service->enqueueVue(Pdk::get('vueVersion'));
 
-        $select = version_compare(WC()->version, '3.2.0', '>=') ? 'selectWoo' : 'select2';
-
         $this->service->enqueueLocalScript(
-            WpScriptService::HANDLE_PDK_ADMIN,
-            'views/backend/admin/dist/admin',
-            [
+            handle: WpScriptService::HANDLE_PDK_ADMIN,
+            src: 'views/backend/admin/dist/admin',
+            deps: [
                 WpScriptService::HANDLE_JQUERY,
                 WpScriptService::HANDLE_WOOCOMMERCE_ADMIN,
                 WpScriptService::HANDLE_VUE,
-                $select,
+                'selectWoo',
             ]
         );
 
-        $this->service->enqueueLocalStyle(WpScriptService::HANDLE_PDK_ADMIN, 'views/backend/admin/dist/style.css');
+        $this->service->enqueueLocalStyle(
+            handle: WpScriptService::HANDLE_PDK_ADMIN,
+            src: 'views/backend/admin/dist/style.css'
+        );
     }
 
     /**

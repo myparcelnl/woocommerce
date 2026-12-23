@@ -11,6 +11,8 @@
  * Version: 6.14.1
  * License: MIT
  * License URI: https://opensource.org/license/mit
+ * Requires at least: 6.8
+ * Requires PHP: 8.3
  * Requires Plugins: woocommerce
  * WC tested up to: 10.3
  */

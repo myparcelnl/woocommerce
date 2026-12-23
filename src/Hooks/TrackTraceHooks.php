@@ -23,10 +23,7 @@ use WC_Order;
 
 final class TrackTraceHooks implements WordPressHooksInterface
 {
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface
-     */
-    private $orderRepository;
+    private PdkOrderRepositoryInterface $orderRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface $pdkOrderRepository

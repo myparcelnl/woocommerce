@@ -22,7 +22,6 @@ use WC_Product;
 use function MyParcelNL\Pdk\Tests\factory;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\WooCommerce\Tests\wpFactory;
-use function Spatie\Snapshots\assertMatchesHtmlSnapshot;
 
 usesShared(new UsesMockWcPdkInstance());
 
@@ -48,7 +47,7 @@ it('renders order details in account', function (WC_Order_Factory $factory) {
 
     ob_start();
     $class->renderTrackTraceInAccountOrderDetails($order);
-    assertMatchesHtmlSnapshot(ob_get_clean());
+    expect(ob_get_clean())->toMatchSnapshot();
 })->with('orders');
 
 it('only renders order details in account for orders with a product that needs shipping', function (array $needsShipping, bool $renders) {

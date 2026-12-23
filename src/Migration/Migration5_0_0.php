@@ -70,13 +70,8 @@ final class Migration5_0_0 extends AbstractPdkMigration
         $apiKey = Settings::get(AccountSettings::API_KEY, AccountSettings::ID);
 
         $request = new Request(
-            [],
-            ['action' => PdkBackendActions::UPDATE_ACCOUNT],
-            [],
-            [],
-            [],
-            [],
-            json_encode([
+            query: ['action' => PdkBackendActions::UPDATE_ACCOUNT],
+            content: json_encode([
                 'data' => [
                     'account_settings' => [
                         'apiKey' => $apiKey,

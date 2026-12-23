@@ -20,12 +20,13 @@ class MockWpRestRequest extends BaseMock
     public function __construct(string $method = '', string $route = '', array $attributes = [])
     {
         $this->fill([
-            'route'       => $route,
-            'method'      => $method,
-            'attributes'  => $attributes,
-            'params'      => [],
-            'headers'     => [],
-            'file_params' => [],
+            'route'        => $route,
+            'method'       => $method,
+            'attributes'   => $attributes,
+            'params'       => [],
+            'query_params' => [],
+            'headers'      => [],
+            'file_params'  => [],
         ]);
     }
 

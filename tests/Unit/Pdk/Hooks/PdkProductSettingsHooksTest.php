@@ -26,6 +26,16 @@ use WC_Product;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\WooCommerce\Tests\wpFactory;
 
+/*
+ * filter_input_array(INPUT_POST) reads the request body, which is always empty in the CLI. Read $_POST instead.
+ */
+if (! function_exists(__NAMESPACE__ . '\\filter_input_array')) {
+    function filter_input_array($type)
+    {
+        return INPUT_POST === $type ? ($_POST ?: null) : \filter_input_array($type);
+    }
+}
+
 function defaultProductSettings(): array
 {
     return [
@@ -146,3 +156,24 @@ it('saves product data correctly', function (array $postData, array $productSett
         ]),
     ],
 ]);
+
+it('strips tags from the posted product settings and keeps other characters as typed', function () {
+    /** @var PdkProductRepositoryInterface $productRepository */
+    $productRepository = Pdk::get(PdkProductRepositoryInterface::class);
+    /** @var \MyParcelNL\WooCommerce\Pdk\Hooks\PdkProductSettingsHooks $hooks */
+    $hooks = Pdk::get(PdkProductSettingsHooks::class);
+
+    wpFactory(WC_Product::class)
+        ->withId(7001)
+        ->make();
+
+    $_POST = ['pest-externalProductReference' => '<b>24" x REF%20A</b>', 'newtag' => []];
+
+    try {
+        $hooks->handleSaveProduct(7001);
+    } finally {
+        $_POST = [];
+    }
+
+    expect($productRepository->getProduct(7001)->settings->externalProductReference)->toBe('24" x REF%20A');
+});
