@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace MyParcelNL\WooCommerce\Pdk\Hooks;
 
-use Exception;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface;
 use MyParcelNL\Pdk\Base\PdkBootstrapper;
 use MyParcelNL\Pdk\Facade\Logger;
 use MyParcelNL\Pdk\Facade\Pdk;
 use MyParcelNL\Pdk\Shipment\Model\DeliveryOptions;
+use MyParcelNL\WooCommerce\Facade\Filter;
 use MyParcelNL\WooCommerce\Hooks\Contract\WordPressHooksInterface;
+use Throwable;
 use WC_Order;
 
 /**
@@ -63,6 +64,14 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
                 ? ($postData['extensions']["$namespace-delivery-options"] ?? null)
                 : null;
 
+            // The Store API also fires this hook for a PUT or PATCH of the checkout. Without delivery options,
+            // only a POST has something to save: it places the order, and the filter can then set them.
+            if (empty($deliveryOptionsData) && 'POST' !== $request->get_method()) {
+                return;
+            }
+
+            $deliveryOptionsData = $this->filterDeliveryOptions($deliveryOptionsData, $wcOrder);
+
             if (empty($deliveryOptionsData)) {
                 return;
             }
@@ -74,7 +83,7 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
             $pdkOrder->deliveryOptions = $deliveryOptions;
 
             $this->repository->update($pdkOrder);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             Logger::error(
                 'Error saving pdk order data during checkout.',
                 [
@@ -99,19 +108,26 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
         try {
             $post                = wp_unslash(filter_input_array(INPUT_POST));
             $deliveryOptionsData = $post[Pdk::get('checkoutHiddenInputName')] ?? null;
+            $checkoutData        = empty($deliveryOptionsData)
+                ? null
+                : json_decode(stripslashes($deliveryOptionsData), true);
+            $filteredData        = $this->filterDeliveryOptions($checkoutData, $wcOrder);
 
-            if (empty($deliveryOptionsData)) {
+            // The classic checkout sends "null" when the customer made no selection. Keep saving the defaults then.
+            $sentWithoutSelection = ! empty($deliveryOptionsData) && empty($checkoutData);
+
+            if (empty($filteredData) && ! $sentWithoutSelection) {
                 return;
             }
 
-            $deliveryOptions = new DeliveryOptions(json_decode(stripslashes($deliveryOptionsData), true));
+            $deliveryOptions = new DeliveryOptions($filteredData);
 
             $pdkOrder = $this->repository->get($wcOrder);
 
             $pdkOrder->deliveryOptions = $deliveryOptions;
 
             $this->repository->update($pdkOrder);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             Logger::error(
                 'Error saving pdk order data during checkout.',
                 [
@@ -120,5 +136,27 @@ final class PdkCheckoutPlaceOrderHooks implements WordPressHooksInterface
                 ]
             );
         }
+    }
+
+    /**
+     * Lets code of third parties change the delivery options from the checkout, before they are saved to the order.
+     *
+     * @param  null|array $deliveryOptionsData Null when the checkout sent no delivery options.
+     */
+    private function filterDeliveryOptions(?array $deliveryOptionsData, WC_Order $wcOrder): array
+    {
+        $deliveryOptionsData = $deliveryOptionsData ?? [];
+        $filtered            = Filter::apply('placeOrderDeliveryOptions', $deliveryOptionsData, $wcOrder);
+
+        if (! is_array($filtered)) {
+            Logger::warning(
+                'The placeOrderDeliveryOptions filter did not return an array, using the unfiltered delivery options.',
+                ['type' => gettype($filtered)]
+            );
+
+            return $deliveryOptionsData;
+        }
+
+        return $filtered;
     }
 }
