@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.15.0](https://github.com/myparcelnl/woocommerce/compare/v6.14.2...v6.15.0) (2026-12-29)
+
+### :sparkles: New Features
+
+* **checkout:** add a filter to set the package type of a new order ([#2071](https://github.com/myparcelnl/woocommerce/issues/2071)) ([597d9a1](https://github.com/myparcelnl/woocommerce/commit/597d9a1f34bd345717caca34c1877644fe643f36)), closes [#1283](https://github.com/myparcelnl/woocommerce/issues/1283) [#610](https://github.com/myparcelnl/woocommerce/issues/610) [#420](https://github.com/myparcelnl/woocommerce/issues/420) [#1274](https://github.com/myparcelnl/woocommerce/issues/1274)
+
+### :bug: Bug Fixes
+
+* **shipment:** fix return shipments that fail on the recipient state ([#2096](https://github.com/myparcelnl/woocommerce/issues/2096)) ([2ecf86a](https://github.com/myparcelnl/woocommerce/commit/2ecf86a11bae4db1a4401a978e8725c56c433d82))
+
 ## [6.14.2](https://github.com/myparcelnl/woocommerce/compare/v6.14.1...v6.14.2) (2026-12-22)
 
 ### :bug: Bug Fixes
